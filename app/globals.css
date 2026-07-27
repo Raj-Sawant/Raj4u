@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-mono: var(--font-space-mono), 'Space Mono', monospace;
+  --color-orange: #FF4500;
+  --color-orange-dim: #cc3700;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #FF4500; border-radius: 2px; }
+
+/* ── Marquee ── */
+@keyframes marquee        { from { transform: translateX(0);    } to { transform: translateX(-50%); } }
+@keyframes marquee-mid    { from { transform: translateX(-20%); } to { transform: translateX(-70%); } }
+@keyframes marquee-reverse{ from { transform: translateX(-50%); } to { transform: translateX(0);    } }
+
+.animate-marquee         { animation: marquee         32s linear infinite; will-change: transform; }
+.animate-marquee-mid     { animation: marquee-mid     26s linear infinite; will-change: transform; }
+.animate-marquee-reverse { animation: marquee-reverse 38s linear infinite; will-change: transform; }
+
+.animate-marquee:hover,
+.animate-marquee-mid:hover,
+.animate-marquee-reverse:hover { animation-play-state: paused; }
+
+/* ── SVG spin helpers used inline on SVG elements ── */
+@keyframes spin-cw  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
+@keyframes spin-ccw { from { transform: rotate(0deg);   } to { transform: rotate(-360deg); } }
+@keyframes spin-slow-cw  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
+@keyframes pulse-ring { 0%,100% { opacity: 0.18; } 50% { opacity: 0.38; } }
+@keyframes dash-flow {
+  to { stroke-dashoffset: -40; }
 }
