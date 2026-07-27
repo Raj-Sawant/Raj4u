@@ -1,0 +1,236 @@
+'use client'
+import { useEffect, useRef, useState, useCallback } from 'react'
+
+/* ── Shatter + Rebuild for "Break." ──────────────────────────────────── */
+const BREAK_CHARS = ['B', 'r', 'e', 'a', 'k', '.']
+
+function BreakWord({ triggered }: { triggered: boolean }) {
+  const [phase, setPhase] = useState<'idle' | 'scatter' | 'rebuild'>('idle')
+  const [offsets] = useState(() =>
+    BREAK_CHARS.map(() => ({
+      x: (Math.random() - 0.5) * 360,
+      y: (Math.random() - 0.5) * 200,
+      r: (Math.random() - 0.5) * 70,
+      s: 0.2 + Math.random() * 0.5,
+    }))
+  )
+  const t = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const runCycle = useCallback(() => {
+    setPhase('scatter')
+    t.current = setTimeout(() => {
+      setPhase('rebuild')
+      t.current = setTimeout(() => {
+        setPhase('idle')
+        t.current = setTimeout(runCycle, 5200)
+      }, 750)
+    }, 520)
+  }, [])
+
+  useEffect(() => {
+    if (!triggered) return
+    t.current = setTimeout(runCycle, 500)
+    return () => { if (t.current) clearTimeout(t.current) }
+  }, [triggered, runCycle])
+
+  return (
+    <span className="relative inline-flex" aria-label="Break.">
+      {BREAK_CHARS.map((ch, i) => {
+        const o = offsets[i]
+        const isS = phase === 'scatter'
+        const isR = phase === 'rebuild'
+        return (
+          <span key={i} className="inline-block" style={{
+            color: '#FF4500',
+            transform: isS ? `translate(${o.x}px,${o.y}px) rotate(${o.r}deg) scale(${o.s})` : 'translate(0,0) rotate(0deg) scale(1)',
+            opacity: isS ? 0 : 1,
+            transition: isS
+              ? `transform ${300 + i * 35}ms cubic-bezier(.55,0,.1,1), opacity ${250 + i * 35}ms ease`
+              : isR
+              ? `transform ${420 + i * 45}ms cubic-bezier(.16,1,.3,1) ${i * 50}ms, opacity ${320 + i * 45}ms ease ${i * 50}ms`
+              : 'none',
+          }}>{ch}</span>
+        )
+      })}
+      <span className="absolute bottom-0 left-0 w-full h-[3px] bg-[#FF4500] opacity-25 blur-[3px]" />
+    </span>
+  )
+}
+
+/* ── Dark animated hero SVG rings ─────────────────────────────────────── */
+function HeroRingSVG() {
+  return (
+    <svg className="absolute inset-0 w-full h-full pointer-events-none z-0"
+      viewBox="0 0 1000 700" fill="none" xmlns="http://www.w3.org/2000/svg"
+      style={{ opacity: 0.22 }}>
+
+      {/* ── Outer dashed ring — slow CW ── */}
+      <g style={{ transformOrigin: '500px 350px', animation: 'spin-cw 38s linear infinite' }}>
+        <circle cx="500" cy="350" r="330" stroke="#FF4500" strokeWidth="1" strokeDasharray="14 9" />
+        {/* orbiting dot */}
+        <circle cx="500" cy="20" r="5" fill="#FF4500" />
+        <circle cx="500" cy="680" r="5" fill="#FF4500" />
+      </g>
+
+      {/* ── Mid ring — CCW, dashed-flow ── */}
+      <g style={{ transformOrigin: '500px 350px', animation: 'spin-ccw 22s linear infinite' }}>
+        <circle cx="500" cy="350" r="230"
+          stroke="#FF4500" strokeWidth="1.2" strokeDasharray="8 14"
+          style={{ animation: 'dash-flow 2s linear infinite' }} />
+        <circle cx="500" cy="120" r="5" fill="#FF4500" opacity="0.7" />
+        <circle cx="500" cy="580" r="4" fill="#FF4500" opacity="0.5" />
+      </g>
+
+      {/* ── Inner ring — CW fast ── */}
+      <g style={{ transformOrigin: '500px 350px', animation: 'spin-cw 14s linear infinite' }}>
+        <circle cx="500" cy="350" r="130" stroke="#FF4500" strokeWidth="1" strokeDasharray="4 6" />
+        <circle cx="500" cy="220" r="4" fill="#FF4500" />
+        <circle cx="500" cy="480" r="4" fill="#FF4500" />
+        <circle cx="370" cy="350" r="3" fill="#FF4500" opacity="0.6" />
+        <circle cx="630" cy="350" r="3" fill="#FF4500" opacity="0.6" />
+      </g>
+
+      {/* ── Static crosshair lines ── */}
+      <line x1="500" y1="0" x2="500" y2="700" stroke="#FF4500" strokeWidth="0.4" opacity="0.35" />
+      <line x1="100" y1="350" x2="900" y2="350" stroke="#FF4500" strokeWidth="0.4" opacity="0.35" />
+
+      {/* ── Corner bracket decorations ── */}
+      <path d="M60,40 L60,80 M60,40 L100,40" stroke="#FF4500" strokeWidth="1.5" strokeLinecap="square" opacity="0.5" />
+      <path d="M940,40 L940,80 M940,40 L900,40" stroke="#FF4500" strokeWidth="1.5" strokeLinecap="square" opacity="0.5" />
+      <path d="M60,660 L60,620 M60,660 L100,660" stroke="#FF4500" strokeWidth="1.5" strokeLinecap="square" opacity="0.5" />
+      <path d="M940,660 L940,620 M940,660 L900,660" stroke="#FF4500" strokeWidth="1.5" strokeLinecap="square" opacity="0.5" />
+
+      {/* ── Scanning horizontal line ── */}
+      <line x1="120" y1="350" x2="880" y2="350" stroke="#FF4500" strokeWidth="0.6" opacity="0.15"
+        style={{ animation: 'pulse-ring 3s ease-in-out infinite' }} />
+
+      <style>{`
+        @keyframes spin-cw  { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        @keyframes spin-ccw { from{transform:rotate(0deg)} to{transform:rotate(-360deg)} }
+        @keyframes dash-flow { to { stroke-dashoffset: -40; } }
+        @keyframes pulse-ring { 0%,100%{opacity:0.12} 50%{opacity:0.35} }
+      `}</style>
+    </svg>
+  )
+}
+
+export default function Hero() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [tagVisible, setTagVisible] = useState(false)
+  const [line0, setLine0] = useState(false)
+  const [line1, setLine1] = useState(false)
+  const [line2, setLine2] = useState(false)
+  const [subVisible, setSubVisible] = useState(false)
+  const [bottomVisible, setBottomVisible] = useState(false)
+
+  useEffect(() => {
+    const timers = [
+      setTimeout(() => setTagVisible(true),  300),
+      setTimeout(() => setLine0(true),        750),
+      setTimeout(() => setLine1(true),       1100),
+      setTimeout(() => setLine2(true),       1440),
+      setTimeout(() => setSubVisible(true),  1750),
+      setTimeout(() => setBottomVisible(true),2050),
+    ]
+    return () => timers.forEach(clearTimeout)
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current; if (!canvas) return
+    const ctx = canvas.getContext('2d')!
+    let W = canvas.width = window.innerWidth
+    let H = canvas.height = window.innerHeight
+    const mouse = { x: null as number | null, y: null as number | null }
+    const onResize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight }
+    const onMM = (e: MouseEvent) => { mouse.x = e.clientX; mouse.y = e.clientY }
+    window.addEventListener('resize', onResize)
+    window.addEventListener('mousemove', onMM)
+
+    class P {
+      x=Math.random()*W; y=Math.random()*H
+      sz=Math.random()*1.5+0.3; vx=(Math.random()-.5)*.35; vy=(Math.random()-.5)*.35
+      a=Math.random()*.5+0.1; c=Math.random()>.85?'#FF4500':'#ffffff'
+      reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.sz=Math.random()*1.5+0.3;this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;this.a=Math.random()*.5+0.1;this.c=Math.random()>.85?'#FF4500':'#ffffff'}
+      update(){this.x+=this.vx;this.y+=this.vy;if(mouse.x&&mouse.y){const dx=this.x-mouse.x,dy=this.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){this.x+=dx/d*.6;this.y+=dy/d*.6}}if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset()}
+      draw(){ctx.globalAlpha=this.a;ctx.fillStyle=this.c;ctx.beginPath();ctx.arc(this.x,this.y,this.sz,0,Math.PI*2);ctx.fill()}
+    }
+    const pts = Array.from({length:130},()=>new P())
+    let raf: number
+    const loop=()=>{
+      ctx.clearRect(0,0,W,H)
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.globalAlpha=(1-d/100)*.07;ctx.strokeStyle='#FF4500';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}}
+      pts.forEach(p=>{p.update();p.draw()})
+      raf=requestAnimationFrame(loop)
+    }
+    loop()
+    return ()=>{window.removeEventListener('resize',onResize);window.removeEventListener('mousemove',onMM);cancelAnimationFrame(raf)}
+  }, [])
+
+  const fu = 'transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)]'
+
+  return (
+    <section id="hero" className="relative min-h-screen bg-black flex flex-col justify-center items-center overflow-hidden">
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
+      <HeroRingSVG />
+
+      {/* grid overlay */}
+      <div className="absolute inset-0 z-0 opacity-[0.022]"
+        style={{backgroundImage:'linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px)',backgroundSize:'80px 80px'}}/>
+
+      {/* ── main content — extra top padding to push it away from nav ── */}
+      <div className="relative z-10 text-center px-6 select-none pt-32 md:pt-40">
+
+        {/* BIG TAG LINE */}
+        <div className={`${fu} mb-14 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+          <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
+            <span className="font-mono font-bold uppercase tracking-[0.22em] text-[#FF4500]"
+              style={{ fontSize: 'clamp(1rem, 2.4vw, 1.5rem)' }}>
+              Aspiring AI Engineer
+            </span>
+            <span className="text-zinc-700 animate-pulse" style={{ fontSize: '1rem' }}>◆</span>
+            <span className="font-mono font-bold uppercase tracking-[0.22em] text-zinc-300"
+              style={{ fontSize: 'clamp(1rem, 2.4vw, 1.5rem)' }}>
+              Full Stack Developer
+            </span>
+          </div>
+          {/* gradient divider */}
+          <div className="mt-5 mx-auto h-px bg-gradient-to-r from-transparent via-[#FF4500] to-transparent w-72 opacity-35" />
+        </div>
+
+        {/* HEADLINE */}
+        <h1 className="font-mono font-bold leading-[0.88] tracking-tighter mb-12"
+          style={{ fontSize: 'clamp(4.5rem, 13vw, 12rem)' }}>
+          <span className={`block text-white ${fu} ${line0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Build.</span>
+          <span className={`block ${fu} ${line1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <BreakWord triggered={line1} />
+          </span>
+          <span className={`block text-white ${fu} ${line2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Repeat.</span>
+        </h1>
+
+        <p className={`text-zinc-400 text-xl md:text-3xl font-medium italic tracking-wide mt-6 mb-24 ${fu} ${subVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+          style={{ fontFamily: 'var(--font-space-grotesk), sans-serif', letterSpacing: '0.01em' }}>
+          Turning complex problems into elegant code.
+        </p>
+      </div>
+
+      {/* bottom bar */}
+      <div className={`absolute bottom-0 left-0 right-0 z-10 flex border-t border-zinc-800/80 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+        <div className="flex-1 px-8 py-5 border-r border-zinc-800/80 text-sm text-zinc-500 leading-relaxed">
+          Hand Crafted by 
+          <br />-Raj Kisan Sawant
+        </div>
+        <div className="px-8 py-5 flex items-center">
+          <a href="#contact" className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold px-6 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors">
+            Request a Chat <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      {/* scroll indicator */}
+      <div className="absolute right-8 top-1/2 -translate-y-1/2 z-10 hidden lg:flex flex-col items-center gap-2">
+        <span className="font-mono text-[0.55rem] tracking-[0.25em] text-zinc-700 [writing-mode:vertical-rl]">SCROLL</span>
+        <div className="w-px h-16 bg-gradient-to-b from-[#FF4500] to-transparent animate-pulse" />
+      </div>
+    </section>
+  )
+}
