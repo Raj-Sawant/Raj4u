@@ -305,16 +305,22 @@ export default function About() {
             {/* Avatar + info */}
             <div className="relative z-10 p-7 pb-5">
               <div className="flex items-center gap-5 mb-5">
+                {/* Real photo with styled frame */}
                 <div className="relative w-[72px] h-[72px] flex-shrink-0">
-                  <svg viewBox="0 0 72 72" className="w-full h-full">
-                    <circle cx="36" cy="36" r="34" fill="#161616"/>
-                    <circle cx="36" cy="28" r="13" fill="#222"/>
-                    <ellipse cx="36" cy="58" rx="20" ry="13" fill="#1a1a1a"/>
-                    <circle cx="36" cy="36" r="33" stroke="#FF4500" strokeWidth="1.5"
+                  {/* Spinning dashed ring */}
+                  <svg viewBox="0 0 80 80" className="absolute inset-0 w-full h-full z-10 pointer-events-none">
+                    <circle cx="40" cy="40" r="37" stroke="#FF4500" strokeWidth="1.5"
                       strokeDasharray="5 4" fill="none"
-                      style={{ transformOrigin:'36px 36px', animation:'spin-cw 10s linear infinite' }}/>
+                      style={{ transformOrigin:'40px 40px', animation:'spin-cw 10s linear infinite' }}/>
                   </svg>
-                  <span className="absolute inset-0 flex items-center justify-center font-mono font-bold text-white text-sm z-10">RKS</span>
+                  {/* Photo */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/raj.jpg"
+                    alt="Raj Kisan Sawant"
+                    className="w-full h-full rounded-full object-cover object-top border-2 border-zinc-800"
+                    style={{ display: 'block' }}
+                  />
                 </div>
                 <div>
                   <h3 className="text-white text-xl font-bold leading-tight">Raj Kisan Sawant</h3>
@@ -334,6 +340,32 @@ export default function About() {
 
             {/* Separator */}
             <div className="relative z-10 mx-7 h-px bg-gradient-to-r from-transparent via-[#FF4500]/30 to-transparent"/>
+
+            {/* ── Full photo above tech stack ── */}
+            <div className="relative z-10 mx-7 mt-5 mb-1 overflow-hidden rounded-[2px]"
+              style={{ height: '200px' }}>
+              {/* Corner brackets on photo */}
+              <svg className="absolute top-0 left-0 w-7 h-7 z-10" viewBox="0 0 28 28">
+                <path d="M0,0 L28,0 L28,3 L3,3 L3,28 L0,28 Z" fill="#FF4500"/>
+              </svg>
+              <svg className="absolute bottom-0 right-0 w-7 h-7 z-10" viewBox="0 0 28 28">
+                <path d="M28,28 L0,28 L0,25 L25,25 L25,0 L28,0 Z" fill="#FF4500"/>
+              </svg>
+              {/* Orange gradient overlay at bottom */}
+              <div className="absolute inset-x-0 bottom-0 h-16 z-10"
+                style={{ background: 'linear-gradient(to top, rgba(9,9,9,0.95), transparent)' }}/>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/raj.jpg"
+                alt="Raj Kisan Sawant"
+                className="w-full h-full object-cover object-top"
+                style={{ filter: 'contrast(1.05) brightness(0.92)' }}
+              />
+              {/* Name overlay at bottom */}
+              <div className="absolute bottom-3 left-4 z-20">
+                <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-[#FF4500]">Raj Kisan Sawant</p>
+              </div>
+            </div>
 
             {/* ── 3 marquee rows of brand-colored pills ── */}
             <div className="relative z-10 py-4 overflow-hidden space-y-1.5">
