@@ -169,7 +169,8 @@ export default function Hero() {
   const fu = 'transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)]'
 
   return (
-    <section id="hero" className="relative min-h-screen bg-black flex flex-col justify-center items-center overflow-hidden">
+    <section id="hero" className="relative bg-black overflow-hidden flex flex-col"
+      style={{ height: '100dvh', minHeight: '600px' }}>
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
       <HeroRingSVG />
 
@@ -177,50 +178,50 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 opacity-[0.022]"
         style={{backgroundImage:'linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px)',backgroundSize:'80px 80px'}}/>
 
-      {/* ── main content — extra top padding to push it away from nav ── */}
-      <div className="relative z-10 text-center px-6 select-none pt-32 md:pt-40">
+      {/* ── centre content — flex-1 so it fills available space between nav and bottom bar ── */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center items-center text-center px-6 select-none pt-[72px]">
 
-        {/* BIG TAG LINE */}
-        <div className={`${fu} mb-14 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
-            <span className="font-mono font-bold uppercase tracking-[0.22em] text-[#FF4500]"
-              style={{ fontSize: 'clamp(1rem, 2.4vw, 1.5rem)' }}>
+        {/* TAG LINE */}
+        <div className={`${fu} mb-6 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1">
+            <span className="font-mono font-bold uppercase tracking-[0.18em] text-[#FF4500]"
+              style={{ fontSize: 'clamp(0.75rem, 1.8vw, 1.1rem)' }}>
               Aspiring AI Engineer
             </span>
-            <span className="text-zinc-700 animate-pulse" style={{ fontSize: '1rem' }}>◆</span>
-            <span className="font-mono font-bold uppercase tracking-[0.22em] text-zinc-300"
-              style={{ fontSize: 'clamp(1rem, 2.4vw, 1.5rem)' }}>
+            <span className="text-zinc-700 animate-pulse text-sm">◆</span>
+            <span className="font-mono font-bold uppercase tracking-[0.18em] text-zinc-300"
+              style={{ fontSize: 'clamp(0.75rem, 1.8vw, 1.1rem)' }}>
               Full Stack Developer
             </span>
           </div>
-          {/* gradient divider */}
-          <div className="mt-5 mx-auto h-px bg-gradient-to-r from-transparent via-[#FF4500] to-transparent w-72 opacity-35" />
+          <div className="mt-3 mx-auto h-px bg-gradient-to-r from-transparent via-[#FF4500] to-transparent w-56 opacity-35" />
         </div>
 
-        {/* HEADLINE */}
-        <h1 className="font-mono font-bold leading-[0.9] tracking-tighter mb-12"
-          style={{ fontSize: 'clamp(3rem, 9vw, 8.5rem)' }}>
-          <span className={`block text-white ${fu} ${line0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Build.</span>
-          <span className={`block ${fu} ${line1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        {/* HEADLINE — tight sizing so all 3 words + subtitle are visible */}
+        <h1 className="font-mono font-bold tracking-tighter mb-5"
+          style={{ fontSize: 'clamp(2.6rem, 8vw, 7.5rem)', lineHeight: '0.92' }}>
+          <span className={`block text-white ${fu} ${line0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>Build.</span>
+          <span className={`block ${fu} ${line1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <BreakWord triggered={line1} />
           </span>
-          <span className={`block text-white ${fu} ${line2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Repeat.</span>
+          <span className={`block text-white ${fu} ${line2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>Repeat.</span>
         </h1>
 
-        <p className={`text-zinc-400 text-xl md:text-3xl font-medium italic tracking-wide mt-6 mb-24 ${fu} ${subVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-          style={{ fontFamily: 'var(--font-space-grotesk), sans-serif', letterSpacing: '0.01em' }}>
+        {/* Subtitle */}
+        <p className={`text-zinc-400 font-medium italic ${fu} ${subVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+          style={{ fontSize: 'clamp(0.95rem, 2vw, 1.5rem)', fontFamily: 'var(--font-space-grotesk), sans-serif' }}>
           Turning complex problems into elegant code.
         </p>
       </div>
 
-      {/* bottom bar */}
-      <div className={`absolute bottom-0 left-0 right-0 z-10 flex border-t border-zinc-800/80 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-        <div className="flex-1 px-8 py-5 border-r border-zinc-800/80 text-sm text-zinc-500 leading-relaxed">
-          Hand Crafted by 
-          <br />-Raj Kisan Sawant
+      {/* ── bottom bar — always anchored to bottom, always visible ── */}
+      <div className={`relative z-10 flex border-t border-zinc-800/80 flex-shrink-0 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+        <div className="flex-1 px-8 py-4 border-r border-zinc-800/80 text-sm text-zinc-500 leading-relaxed">
+          Raj Kisan Sawant — Mumbai, India<br />
+          2x Hackathon Winner · 4x National Finalist
         </div>
-        <div className="px-8 py-5 flex items-center">
-          <a href="#contact" className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold px-6 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors">
+        <div className="px-8 py-4 flex items-center flex-shrink-0">
+          <a href="#contact" className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold px-6 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap">
             Request a Chat <span>→</span>
           </a>
         </div>
