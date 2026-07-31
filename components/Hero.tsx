@@ -198,8 +198,8 @@ export default function Hero() {
         </div>
 
         {/* HEADLINE */}
-        <h1 className="font-mono font-bold leading-[0.88] tracking-tighter mb-12"
-          style={{ fontSize: 'clamp(4.5rem, 13vw, 12rem)' }}>
+        <h1 className="font-mono font-bold leading-[0.9] tracking-tighter mb-12"
+          style={{ fontSize: 'clamp(3rem, 9vw, 8.5rem)' }}>
           <span className={`block text-white ${fu} ${line0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>Build.</span>
           <span className={`block ${fu} ${line1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <BreakWord triggered={line1} />
