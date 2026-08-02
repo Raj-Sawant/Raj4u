@@ -197,9 +197,9 @@ export default function Hero() {
           <div className="mt-3 mx-auto h-px bg-gradient-to-r from-transparent via-[#FF4500] to-transparent w-56 opacity-35" />
         </div>
 
-        {/* HEADLINE — tight sizing so all 3 words + subtitle are visible */}
+        {/* HEADLINE — large on mobile, scales up on desktop */}
         <h1 className="font-mono font-bold tracking-tighter mb-5"
-          style={{ fontSize: 'clamp(2.6rem, 8vw, 7.5rem)', lineHeight: '0.92' }}>
+          style={{ fontSize: 'clamp(3.8rem, 18vw, 7.5rem)', lineHeight: '0.92' }}>
           <span className={`block text-white ${fu} ${line0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>Build.</span>
           <span className={`block ${fu} ${line1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <BreakWord triggered={line1} />
@@ -214,14 +214,14 @@ export default function Hero() {
         </p>
       </div>
 
-      {/* ── bottom bar — always anchored to bottom, always visible ── */}
+      {/* ── bottom bar ── */}
       <div className={`relative z-10 flex border-t border-zinc-800/80 flex-shrink-0 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-        <div className="flex-1 px-8 py-4 border-r border-zinc-800/80 text-sm text-zinc-500 leading-relaxed">
-          Raj Kisan Sawant — Mumbai, India<br />
-          2x Hackathon Winner · 4x National Finalist
+        <div className="flex-1 px-4 md:px-8 py-3 md:py-4 border-r border-zinc-800/80 flex flex-col justify-center min-w-0">
+          <span className="text-sm font-semibold text-zinc-300 leading-tight truncate">Raj Sawant</span>
+          <span className="font-mono text-[0.65rem] text-[#FF4500] tracking-wide mt-0.5">2x Winner</span>
         </div>
-        <div className="px-8 py-4 flex items-center flex-shrink-0">
-          <a href="#contact" className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold px-6 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap">
+        <div className="px-4 md:px-8 py-3 md:py-4 flex items-center flex-shrink-0">
+          <a href="#contact" className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold text-sm md:text-base px-4 md:px-6 py-2.5 md:py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap">
             Request a Chat <span>→</span>
           </a>
         </div>
