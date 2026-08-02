@@ -129,27 +129,27 @@ export default function Contact() {
           </p>
         </RevealOnScroll>
 
-        {/* ── Horizontal pill row ── */}
+        {/* ── Horizontal pill row — all equal width ── */}
         <div className="flex flex-wrap gap-3 mb-16">
           {links.map((l, i) => (
             <RevealOnScroll key={l.label} delay={i * 70 + 250}>
               <a href={l.href}
                 target={l.href.startsWith('http') ? '_blank' : undefined}
                 rel="noreferrer"
-                className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-zinc-800 bg-zinc-950 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-200 group"
-                style={{ ['--accent' as string]: l.color }}>
+                className="inline-flex items-center justify-between gap-3 px-5 py-3 rounded-full border border-zinc-800 bg-zinc-950 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-200 group"
+                style={{ width: '260px' }}>
                 {/* label */}
-                <span className="font-mono text-[0.65rem] tracking-[0.15em] uppercase text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                <span className="font-mono text-[0.65rem] tracking-[0.15em] uppercase text-zinc-500 group-hover:text-zinc-300 transition-colors w-16 flex-shrink-0">
                   {l.label}
                 </span>
                 {/* thin divider */}
                 <span className="w-px h-4 bg-zinc-700 flex-shrink-0" />
                 {/* handle */}
-                <span className="text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors">
+                <span className="text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors flex-1 truncate text-center">
                   {l.sub}
                 </span>
                 {/* brand icon */}
-                <span className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-all duration-200 group-hover:scale-110"
+                <span className="flex-shrink-0 opacity-40 group-hover:opacity-100 transition-all duration-200 group-hover:scale-110"
                   style={{ color: l.color }}>
                   {l.icon}
                 </span>
