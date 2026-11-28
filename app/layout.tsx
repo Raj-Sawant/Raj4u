@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   title: "Raj Sawant",
   description: "Portfolio of Raj Sawant - AI Engineer, Full Stack Developer, and Hackathon Winner",
   icons: {
-    icon: "/eagle-icon.jpeg",
-    shortcut: "/eagle-icon.jpeg",
-    apple: "/eagle-icon.jpeg",
+    icon: [{ url: "/eagle-icon.jpeg", type: "image/jpeg" }],
+    shortcut: [{ url: "/eagle-icon.jpeg", type: "image/jpeg" }],
+    apple: [{ url: "/eagle-icon.jpeg", type: "image/jpeg" }],
   },
 };
 
