@@ -16,8 +16,13 @@ const spaceMono = Space_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Raj Kisan Sawant — AI Engineer & Full Stack Developer",
-  description: "Portfolio of Raj Kisan Sawant - 2x Hackathon Winner, AI Engineer, and Full Stack Developer",
+  title: "Raj Sawant",
+  description: "Portfolio of Raj Sawant - AI Engineer, Full Stack Developer, and Hackathon Winner",
+  icons: {
+    icon: "/eagle-icon.jpeg",
+    shortcut: "/eagle-icon.jpeg",
+    apple: "/eagle-icon.jpeg",
+  },
 };
 
 export default function RootLayout({

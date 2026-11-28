@@ -254,24 +254,28 @@ export default function About() {
         {/* ── Left ── */}
         <RevealOnScroll>
           <p className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-zinc-400 mb-6">/ 01 — Who I Am</p>
+
           <h2 className="font-bold leading-[1.02] tracking-tighter mb-8"
             style={{ fontSize: 'clamp(2.8rem, 5vw, 4.5rem)' }}>
             Code is my<br /><em className="not-italic text-[#FF4500]">native language.</em>
           </h2>
           <p className="text-zinc-600 text-lg leading-[1.75] mb-4">
             I&apos;m Raj — an AI Engineer and Full Stack Developer currently pursuing B.E. in
-            Computer Engineering at Pillai HOC College (2024–2028). Intern at Cognifyz Technologies,
-            hackathon addict, and builder of things that matter.
+            Computer Engineering at Pillai HOC College (2024–2028). Interned at Cognifyz Technologies
+            and FlyRank AI, hackathon addict, and builder of things that matter.
           </p>
-          <p className="text-zinc-600 text-lg leading-[1.75] mb-10">
+          <p className="text-zinc-600 text-lg leading-[1.75] mb-4">
             My stack spans the MERN ecosystem, machine learning, cloud infra, and generative AI.
             I don&apos;t just learn technologies — I deploy them.
+          </p>
+          <p className="text-zinc-600 text-lg leading-[1.75] mb-10">
+            Serving as <strong className="font-bold text-black">Technical Head at GFG Student Chapter, PHCET</strong> — leading technical initiatives, workshops, and the developer community on campus.
           </p>
           <div className="flex gap-10 py-8 border-t border-b border-zinc-200 mb-10">
             {[
               { num: '2x', label: 'Hackathon\nWinner' },
-              { num: '4x', label: 'National\nFinalist' },
-              { num: '19+', label: 'Repos on\nGitHub' },
+              { num: '5x', label: 'National\nFinalist' },
+              { num: '30+', label: 'Repos on\nGitHub' },
             ].map(s => (
               <div key={s.num}>
                 <span className="font-mono text-5xl font-bold text-[#FF4500] block leading-none">{s.num}</span>
@@ -301,8 +305,8 @@ export default function About() {
               {/* photo */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/raj.jpg"
-                alt="Raj Kisan Sawant"
+                src="/raj.jpeg"
+                alt="Raj Sawant"
                 className="absolute inset-[8px] rounded-full object-cover object-top w-[calc(100%-16px)] h-[calc(100%-16px)]"
               />
               {/* online dot */}

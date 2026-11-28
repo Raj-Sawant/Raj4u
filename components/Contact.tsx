@@ -49,8 +49,8 @@ const IconLeetCode = () => (
 const links = [
   {
     label: 'Email',
-    sub:   'rajsawant200@gmail.com',
-    href:  'mailto:rajsawant200@gmail.com',
+    sub:   'raajsawant200@gmail.com',
+    href:  'mailto:raajsawant200@gmail.com',
     icon:  <IconEmail />,
     color: '#FF4500',
   },
@@ -159,7 +159,7 @@ export default function Contact() {
         </div>
 
         <RevealOnScroll delay={500}>
-          <a href="mailto:rajsawant200@gmail.com"
+          <a href="mailto:raajsawant200@gmail.com"
             className="inline-flex items-center gap-3 bg-[#FF4500] text-white font-semibold text-lg px-10 py-5 rounded-[2px] hover:bg-[#cc3700] transition-colors">
             Start a conversation →
           </a>

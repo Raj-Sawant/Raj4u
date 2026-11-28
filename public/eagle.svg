@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Eagle body -->
+  <ellipse cx="32" cy="36" rx="10" ry="13" fill="#FF4500" opacity="0.9"/>
+  <!-- Head -->
+  <circle cx="32" cy="20" r="8" fill="#FF4500"/>
+  <!-- Beak -->
+  <path d="M38 21 L44 24 L38 25 Z" fill="#FFB347"/>
+  <!-- Left wing spread -->
+  <path d="M22 32 C14 24 4 28 2 20 C8 22 14 18 22 26 Z" fill="#FF4500" opacity="0.85"/>
+  <path d="M22 36 C12 32 2 36 1 30 C8 32 14 28 22 34 Z" fill="#c94000" opacity="0.7"/>
+  <path d="M22 40 C10 38 2 44 2 38 C10 38 14 36 22 40 Z" fill="#FF4500" opacity="0.6"/>
+  <!-- Right wing spread -->
+  <path d="M42 32 C50 24 60 28 62 20 C56 22 50 18 42 26 Z" fill="#FF4500" opacity="0.85"/>
+  <path d="M42 36 C52 32 62 36 63 30 C56 32 50 28 42 34 Z" fill="#c94000" opacity="0.7"/>
+  <path d="M42 40 C54 38 62 44 62 38 C54 38 50 36 42 40 Z" fill="#FF4500" opacity="0.6"/>
+  <!-- Tail feathers -->
+  <path d="M28 48 L24 60 L32 54 L40 60 L36 48 Z" fill="#FF4500" opacity="0.8"/>
+  <!-- Eye -->
+  <circle cx="35" cy="19" r="2" fill="#FFB347"/>
+  <circle cx="35.5" cy="19" r="1" fill="#111"/>
+  <!-- Talons -->
+  <path d="M28 48 L25 56 M32 50 L32 58 M36 48 L39 56" stroke="#FFB347" strokeWidth="1.5" strokeLinecap="round"/>
+</svg>

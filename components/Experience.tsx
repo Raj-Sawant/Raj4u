@@ -139,6 +139,44 @@ export default function Experience() {
           </div>
         </RevealOnScroll>
 
+        {/* FlyRank AI Internship */}
+        <RevealOnScroll delay={100}>
+          <div className="flex gap-8 py-12 border-b border-zinc-200 group">
+            <div className="flex-shrink-0 w-3 mt-2">
+              <div className="w-3 h-3 rounded-full bg-[#FF4500] shadow-[0_0_0_4px_rgba(255,69,0,0.15)]" />
+              <div className="w-px h-full bg-zinc-200 ml-[5px] mt-2" />
+            </div>
+            <div className="flex-1">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="font-mono text-[0.7rem] text-[#FF4500] tracking-wider">Jul 2026 — Sep 2026</span>
+                <span className="font-mono text-[0.65rem] uppercase tracking-widest text-zinc-400 bg-zinc-100 px-2 py-0.5 rounded-[2px]">Internship · Remote</span>
+              </div>
+              <h3 className="text-3xl font-bold tracking-tight mb-1">Backend AI Engineering Intern</h3>
+              <h4 className="text-lg font-medium text-zinc-400 mb-4">FlyRank AI · FlyRank Corp.</h4>
+              <p className="text-zinc-600 leading-relaxed text-base mb-6">
+                Completed the Backend AI Engineering Internship Program at FlyRank.ai, demonstrating excellence in technical competency, professional conduct, and collaborative contribution to the FlyRank team. Worked on AI-driven backend systems and production-grade pipelines.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {['AI Engineering', 'Backend Dev', 'Python', 'API Design', 'LLMs'].map(t => (
+                  <span key={t} className="font-mono text-[0.7rem] border border-zinc-200 text-zinc-500 px-3 py-1 rounded-[2px]">{t}</span>
+                ))}
+              </div>
+            </div>
+
+            {/* SVG decoration */}
+            <div className="hidden lg:block flex-shrink-0 w-48 h-48 opacity-10 group-hover:opacity-20 transition-opacity">
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="80" stroke="#FF4500" strokeWidth="1" strokeDasharray="8 4"/>
+                <circle cx="100" cy="100" r="55" stroke="#FF4500" strokeWidth="0.5"/>
+                <circle cx="100" cy="100" r="30" stroke="#FF4500" strokeWidth="0.5"/>
+                <circle cx="100" cy="100" r="8" fill="#FF4500"/>
+                <line x1="20" y1="100" x2="180" y2="100" stroke="#FF4500" strokeWidth="0.5"/>
+                <line x1="100" y1="20" x2="100" y2="180" stroke="#FF4500" strokeWidth="0.5"/>
+              </svg>
+            </div>
+          </div>
+        </RevealOnScroll>
+
         {/* Cognifyz */}
         <RevealOnScroll delay={100}>
           <div className="flex gap-8 py-12 border-b border-zinc-200 group">
@@ -193,6 +231,9 @@ export default function Experience() {
               <p className="text-zinc-600 leading-relaxed text-base mb-6">
                 Pursuing Bachelor&apos;s in Computer Engineering with focus on AI, web development, and cloud computing. Active participant in technical competitions and national hackathons.
               </p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="font-mono text-[0.72rem] border-2 border-[#FF4500] text-[#FF4500] px-3 py-1 rounded-[2px] font-bold">SGPA 9.6</span>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {['Python', 'Web Dev', 'AI/ML', 'Cloud'].map(t => (
                   <span key={t} className="font-mono text-[0.7rem] border border-zinc-200 text-zinc-500 px-3 py-1 rounded-[2px]">{t}</span>

@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
@@ -24,7 +25,8 @@ export default function Navigation() {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-black/95 backdrop-blur-md border-b border-zinc-800' : ''}`}>
       <div className="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center gap-8">
         {/* Logo */}
-        <a href="#" className="font-mono text-2xl font-bold tracking-tight flex-shrink-0">
+        <a href="#" className="font-mono font-bold tracking-tight flex-shrink-0 flex items-center gap-3" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)' }}>
+          <Image src="/eagle-icon.jpeg" alt="Eagle" width={44} height={44} className="object-cover rounded-full flex-shrink-0" />
           RKS<span className="text-[#FF4500]">.</span>
         </a>
 
@@ -40,7 +42,7 @@ export default function Navigation() {
         </ul>
 
         {/* CTA */}
-        <a href="mailto:rajsawant200@gmail.com"
+        <a href="mailto:raajsawant200@gmail.com"
           className="hidden md:inline-flex items-center gap-2 bg-white text-black text-sm font-semibold px-5 py-2.5 rounded-[2px] hover:bg-[#FF4500] hover:text-white transition-colors flex-shrink-0">
           Hire Me <span>→</span>
         </a>
@@ -62,7 +64,7 @@ export default function Navigation() {
               {l.label}
             </a>
           ))}
-          <a href="mailto:rajsawant200@gmail.com"
+          <a href="mailto:raajsawant200@gmail.com"
             className="mt-4 inline-flex items-center gap-2 bg-[#FF4500] text-white text-sm font-semibold px-5 py-2.5 rounded-[2px]">
             Hire Me →
           </a>

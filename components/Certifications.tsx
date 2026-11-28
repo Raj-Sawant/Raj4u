@@ -59,6 +59,11 @@ const certs = [
   { code: 'GFG', accent: '#2f8d46', title: 'Full Stack Web Dev', issuer: 'GeeksForGeeks — Skillup', skills: ['Express.js', 'MongoDB', 'Node'], dark: false },
   { code: 'IIT', accent: '#003087', title: 'Java Training', issuer: 'Spoken Tutorial, IIT Bombay', skills: ['Java'], dark: false },
   { code: 'AI', accent: '#c96442', title: 'Claude Code in Action', issuer: 'Anthropic · Sep 2025', skills: ['Git', 'Vibe Coding'], dark: false },
+  { code: 'ISRO', accent: '#FF6B00', title: 'Bharatiya Antariksh Hackathon 2026', issuer: 'ISRO & Hack2skill', skills: ['Space Tech', 'Innovation', 'AI'], dark: false },
+  { code: 'MCP', accent: '#c96442', title: 'Model Context Protocol: Advanced Topics', issuer: 'Anthropic', skills: ['MCP', 'AI', 'Advanced'], dark: false },
+  { code: 'SNW', accent: '#29B5E8', title: 'Intro to Modern Data Engineering', issuer: 'Snowflake & GeeksForGeeks', skills: ['Snowflake', 'Data Eng', 'SQL'], dark: false },
+  { code: 'FLY', accent: '#1a7c5a', title: 'Backend AI Engineering', issuer: 'FlyRank Corp. · Sep 2026', skills: ['AI Backend', 'Python', 'LLMs'], dark: false },
+  { code: 'UDM', accent: '#A435F0', title: 'AI Engineer Explorer Certificate', issuer: 'Udemy — School of AI · Nov 2026', skills: ['AI Engineering', 'LLMs', '12.5h'], dark: false },
 ]
 
 /* ── Hackathon medal graphics ─────────────────────────────────────────── */
@@ -200,6 +205,150 @@ export default function Certifications() {
             </RevealOnScroll>
           ))}
         </div>
+
+        {/* ── LeetCode 50 Days Badge ── */}
+        <RevealOnScroll>
+          <div className="border-t-2 border-black pt-16 mb-12">
+            <p className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-zinc-400 mb-3">Competitive Programming</p>
+            <h2 className="font-bold leading-[1.0] tracking-tighter mb-10" style={{ fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)' }}>
+              LeetCode<br />Milestone
+            </h2>
+          </div>
+        </RevealOnScroll>
+
+        <RevealOnScroll delay={80}>
+          <div className="relative overflow-hidden mb-28" style={{ background: '#0a0a0a', border: '1px solid #1f1f1f' }}>
+
+            {/* Animated bg grid */}
+            <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
+              style={{ backgroundImage: 'linear-gradient(#FFA116 1px, transparent 1px), linear-gradient(90deg, #FFA116 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+
+            {/* Top accent bar */}
+            <div className="absolute top-0 left-0 right-0 h-[3px]"
+              style={{ background: 'linear-gradient(to right, #FFA116, #22c55e, transparent)' }} />
+
+            {/* Corner brackets */}
+            <CornerBrackets color="#FFA116" size={16} />
+
+            {/* Radial glow top-right */}
+            <div className="absolute top-0 right-0 w-72 h-72 pointer-events-none opacity-10 rounded-full"
+              style={{ background: 'radial-gradient(circle, #FFA116 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
+            {/* Radial glow bottom-left */}
+            <div className="absolute bottom-0 left-0 w-56 h-56 pointer-events-none opacity-5 rounded-full"
+              style={{ background: 'radial-gradient(circle, #22c55e 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
+
+            <div className="relative z-10 flex flex-col lg:flex-row">
+
+              {/* ── LEFT: Badge + rank ── */}
+              <div className="flex-shrink-0 flex flex-col items-center justify-center gap-6 px-12 py-12 lg:border-r lg:border-zinc-800">
+                {/* Badge */}
+                <div className="relative">
+                  <svg viewBox="0 0 140 140" fill="none" className="w-36 h-36">
+                    {/* outer glow ring */}
+                    <circle cx="70" cy="70" r="65" stroke="#FFA116" strokeWidth="1" opacity="0.15" />
+                    {/* Hexagon outer */}
+                    <polygon points="70,6 122,36 122,104 70,134 18,104 18,36"
+                      stroke="#FFA116" strokeWidth="2" fill="none" />
+                    {/* Hexagon inner */}
+                    <polygon points="70,18 110,42 110,98 70,122 30,98 30,42"
+                      stroke="#FFA116" strokeWidth="0.8" fill="#FFA116" fillOpacity="0.04" />
+                    {/* Green fill bottom-right */}
+                    <clipPath id="hexclip">
+                      <polygon points="70,6 122,36 122,104 70,134 18,104 18,36" />
+                    </clipPath>
+                    <ellipse cx="105" cy="105" r="38" fill="#22c55e" fillOpacity="0.18" clipPath="url(#hexclip)" />
+                    {/* 50 */}
+                    <text x="50%" y="46%" textAnchor="middle" dominantBaseline="middle"
+                      fontSize="38" fill="#FFA116" fontFamily="monospace" fontWeight="900"
+                      style={{ letterSpacing: '-2px' }}>50</text>
+                    {/* DAYS */}
+                    <text x="50%" y="66%" textAnchor="middle" dominantBaseline="middle"
+                      fontSize="13" fill="#FFA116" fontFamily="monospace" fontWeight="700" opacity="0.75"
+                      letterSpacing="4">DAYS</text>
+                    {/* sparkles */}
+                    {[[20,20],[120,18],[125,118],[16,110]].map(([cx,cy],i) => (
+                      <g key={i}>
+                        <line x1={cx} y1={cy-5} x2={cx} y2={cy+5} stroke="#FFA116" strokeWidth="1.2" opacity="0.4" />
+                        <line x1={cx-5} y1={cy} x2={cx+5} y2={cy} stroke="#FFA116" strokeWidth="1.2" opacity="0.4" />
+                      </g>
+                    ))}
+                  </svg>
+                  {/* pulse ring */}
+                  <div className="absolute inset-0 rounded-full animate-ping opacity-[0.06]"
+                    style={{ background: '#FFA116', animationDuration: '2.5s' }} />
+                </div>
+
+                <div className="text-center">
+                  <p className="font-mono text-[0.6rem] tracking-[0.3em] uppercase text-zinc-600 mb-1">Most Recent Badge</p>
+                  <p className="font-bold text-white text-lg tracking-tight">50 Days Badge 2026</p>
+                  <p className="font-mono text-[0.6rem] text-[#FFA116] tracking-widest mt-1">LEETCODE · 2026</p>
+                </div>
+              </div>
+
+              {/* ── RIGHT: Stats ── */}
+              <div className="flex-1 p-8 lg:p-12 flex flex-col justify-between gap-8">
+
+                {/* Top: title + sub */}
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-1 h-8 rounded-full" style={{ background: 'linear-gradient(to bottom, #FFA116, #22c55e)' }} />
+                    <div>
+                      <h3 className="text-2xl font-bold tracking-tight text-white">Solving 50+ Days in 2026</h3>
+                      <p className="font-mono text-[0.65rem] text-zinc-500 tracking-widest uppercase mt-0.5">138 submissions · past year</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Stats grid */}
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    { label: 'Problems Solved', value: '126', sub: '/ 4124', color: '#FFA116' },
+                    { label: 'Active Days', value: '75', sub: 'total', color: '#22c55e' },
+                    { label: 'Max Streak', value: '22', sub: 'days', color: '#60a5fa' },
+                  ].map(stat => (
+                    <div key={stat.label} className="relative overflow-hidden p-4"
+                      style={{ background: '#111', border: `1px solid ${stat.color}22` }}>
+                      <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: stat.color, opacity: 0.6 }} />
+                      <div className="font-mono font-bold leading-none mb-1" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: stat.color }}>
+                        {stat.value}
+                      </div>
+                      <div className="font-mono text-[0.6rem] text-zinc-600 uppercase tracking-widest leading-tight">{stat.label}</div>
+                      <div className="font-mono text-[0.6rem] mt-0.5" style={{ color: stat.color, opacity: 0.5 }}>{stat.sub}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Difficulty bars */}
+                <div className="space-y-3">
+                  <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-zinc-600 mb-4">Difficulty Breakdown</p>
+                  {[
+                    { label: 'Easy', solved: 67, total: 978, color: '#22c55e' },
+                    { label: 'Medium', solved: 53, total: 2152, color: '#FFA116' },
+                    { label: 'Hard', solved: 6, total: 994, color: '#ef4444' },
+                  ].map(d => (
+                    <div key={d.label} className="flex items-center gap-4">
+                      <span className="font-mono text-[0.65rem] w-14 flex-shrink-0" style={{ color: d.color }}>{d.label}</span>
+                      <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                        <div className="h-full rounded-full transition-all duration-1000"
+                          style={{ width: `${(d.solved / d.total) * 100}%`, background: d.color, opacity: 0.85 }} />
+                      </div>
+                      <span className="font-mono text-[0.65rem] text-zinc-500 w-16 text-right flex-shrink-0">
+                        {d.solved}<span className="text-zinc-700">/{d.total}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA */}
+                <a href="https://leetcode.com/u/Raj0saw" target="_blank" rel="noreferrer"
+                  className="inline-flex items-center gap-2 self-start font-mono text-[0.72rem] tracking-wider uppercase px-5 py-2.5 transition-all duration-200 hover:gap-3"
+                  style={{ border: '1px solid #FFA11640', color: '#FFA116', background: '#FFA11608' }}>
+                  View Profile →
+                </a>
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
 
         {/* ── Hackathons ── */}
         <RevealOnScroll>
