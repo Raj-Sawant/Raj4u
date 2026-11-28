@@ -26,7 +26,7 @@ export default function Navigation() {
       <div className="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center gap-8">
         {/* Logo */}
         <a href="#" className="font-mono font-bold tracking-tight flex-shrink-0 flex items-center gap-3" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)' }}>
-          <Image src="/eagle-icon.jpeg" alt="Eagle" width={44} height={44} className="object-cover rounded-full flex-shrink-0" />
+          <Image src="/site-icon.png" alt="Logo" width={44} height={44} className="object-contain flex-shrink-0" />
           RKS<span className="text-[#FF4500]">.</span>
         </a>
 
