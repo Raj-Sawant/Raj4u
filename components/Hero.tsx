@@ -182,28 +182,28 @@ export default function Hero() {
       <div className="relative z-10 flex-1 flex flex-col justify-center items-center text-center px-6 select-none pt-[72px]">
 
         {/* TAG LINE */}
-        <div className={`${fu} mb-6 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <div className="flex flex-col items-center gap-1.5">
+        <div className={`${fu} mb-4 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+          <div className="flex flex-col items-center gap-1">
             <span className="font-mono font-bold uppercase tracking-[0.2em] text-[#FF4500]"
-              style={{ fontSize: 'clamp(0.95rem, 2.2vw, 1.05rem)' }}>
+              style={{ fontSize: 'clamp(0.68rem, 2.2vw, 1.05rem)' }}>
               Aspiring AI Engineer
             </span>
             <div className="flex items-center gap-3">
-              <div className="h-px w-10 bg-zinc-700" />
-              <span className="text-zinc-600" style={{ fontSize: '0.5rem' }}>◆</span>
-              <div className="h-px w-10 bg-zinc-700" />
+              <div className="h-px w-8 bg-zinc-700" />
+              <span className="text-zinc-600" style={{ fontSize: '0.45rem' }}>◆</span>
+              <div className="h-px w-8 bg-zinc-700" />
             </div>
             <span className="font-mono font-bold uppercase tracking-[0.2em] text-zinc-300"
-              style={{ fontSize: 'clamp(0.95rem, 2.2vw, 1.05rem)' }}>
+              style={{ fontSize: 'clamp(0.68rem, 2.2vw, 1.05rem)' }}>
               Full Stack Developer
             </span>
           </div>
-          <div className="mt-4 mx-auto h-px bg-gradient-to-r from-transparent via-[#FF4500] to-transparent w-48 opacity-30" />
+          <div className="mt-3 mx-auto h-px bg-gradient-to-r from-transparent via-[#FF4500] to-transparent w-40 opacity-30" />
         </div>
 
         {/* HEADLINE */}
-        <h1 className="font-mono font-bold tracking-tighter mb-6"
-          style={{ fontSize: 'clamp(5.5rem, 22vw, 7.5rem)', lineHeight: '0.9' }}>
+        <h1 className="font-mono font-bold tracking-tighter mb-4"
+          style={{ fontSize: 'clamp(4rem, 20vw, 7.5rem)', lineHeight: '0.92' }}>
           <span className={`block text-white ${fu} ${line0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>Build.</span>
           <span className={`block ${fu} ${line1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <BreakWord triggered={line1} />
@@ -213,15 +213,15 @@ export default function Hero() {
 
         {/* Subtitle */}
         <p className={`text-zinc-400 font-medium italic ${fu} ${subVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-          style={{ fontSize: 'clamp(1.15rem, 2.5vw, 1.5rem)', fontFamily: 'var(--font-space-grotesk), sans-serif', maxWidth: '20ch', lineHeight: 1.5 }}>
-          Turning complex problems<br className="hidden sm:block" /> into elegant code.
+          style={{ fontSize: 'clamp(0.9rem, 2.5vw, 1.5rem)', fontFamily: 'var(--font-space-grotesk), sans-serif', maxWidth: '22ch', lineHeight: 1.5 }}>
+          Turning complex problems into elegant code.
         </p>
       </div>
 
       {/* ── bottom bar ── */}
       <div className={`relative z-10 flex border-t border-zinc-800/80 flex-shrink-0 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
         <div className="flex-1 px-4 md:px-8 py-3 md:py-4 border-r border-zinc-800/80 flex flex-col justify-center min-w-0">
-          <span className="font-bold text-white leading-none tracking-tight mb-1.5" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.4rem)' }}>Raj Sawant</span>
+          <span className="font-bold text-white leading-none tracking-tight mb-1" style={{ fontSize: 'clamp(1.2rem, 3.5vw, 2.4rem)' }}>Raj Sawant</span>
           {/* Mobile: two lines. Desktop: one line */}
           <span className="font-mono text-[#FF4500] tracking-wide md:hidden whitespace-nowrap" style={{ fontSize: 'clamp(0.72rem, 1.2vw, 0.78rem)' }}>2x Winner</span>
           <span className="font-mono text-[#FF4500] tracking-wide md:hidden whitespace-nowrap" style={{ fontSize: 'clamp(0.72rem, 1.2vw, 0.78rem)' }}>5x Finalist</span>

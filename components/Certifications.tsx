@@ -210,8 +210,10 @@ export default function Certifications() {
           ))}
         </div>
 
-        {/* ── LeetCode 50 Days Badge ── */}
-        <RevealOnScroll>
+        {/* ── LeetCode 50 Days Badge — hidden for now, uncomment to restore ── */}
+        {false && (
+          <>
+          <RevealOnScroll>
           <div className="border-t-2 border-black pt-16 mb-12">
             <p className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-zinc-400 mb-3">Competitive Programming</p>
             <h2 className="font-bold leading-[1.0] tracking-tighter mb-10" style={{ fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)' }}>
@@ -222,77 +224,42 @@ export default function Certifications() {
 
         <RevealOnScroll delay={80}>
           <div className="relative overflow-hidden mb-28" style={{ background: '#0a0a0a', border: '1px solid #1f1f1f' }}>
-
-            {/* Animated bg grid */}
             <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
               style={{ backgroundImage: 'linear-gradient(#FFA116 1px, transparent 1px), linear-gradient(90deg, #FFA116 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-
-            {/* Top accent bar */}
             <div className="absolute top-0 left-0 right-0 h-[3px]"
               style={{ background: 'linear-gradient(to right, #FFA116, #22c55e, transparent)' }} />
-
-            {/* Corner brackets */}
             <CornerBrackets color="#FFA116" size={16} />
-
-            {/* Radial glow top-right */}
             <div className="absolute top-0 right-0 w-72 h-72 pointer-events-none opacity-10 rounded-full"
               style={{ background: 'radial-gradient(circle, #FFA116 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
-            {/* Radial glow bottom-left */}
             <div className="absolute bottom-0 left-0 w-56 h-56 pointer-events-none opacity-5 rounded-full"
               style={{ background: 'radial-gradient(circle, #22c55e 0%, transparent 70%)', transform: 'translate(-30%, 30%)' }} />
-
             <div className="relative z-10 flex flex-col lg:flex-row">
-
-              {/* ── LEFT: Badge + rank ── */}
               <div className="flex-shrink-0 flex flex-col items-center justify-center gap-6 px-12 py-12 lg:border-r lg:border-zinc-800">
-                {/* Badge */}
                 <div className="relative">
                   <svg viewBox="0 0 140 140" fill="none" className="w-36 h-36">
-                    {/* outer glow ring */}
                     <circle cx="70" cy="70" r="65" stroke="#FFA116" strokeWidth="1" opacity="0.15" />
-                    {/* Hexagon outer */}
-                    <polygon points="70,6 122,36 122,104 70,134 18,104 18,36"
-                      stroke="#FFA116" strokeWidth="2" fill="none" />
-                    {/* Hexagon inner */}
-                    <polygon points="70,18 110,42 110,98 70,122 30,98 30,42"
-                      stroke="#FFA116" strokeWidth="0.8" fill="#FFA116" fillOpacity="0.04" />
-                    {/* Green fill bottom-right */}
-                    <clipPath id="hexclip">
-                      <polygon points="70,6 122,36 122,104 70,134 18,104 18,36" />
-                    </clipPath>
+                    <polygon points="70,6 122,36 122,104 70,134 18,104 18,36" stroke="#FFA116" strokeWidth="2" fill="none" />
+                    <polygon points="70,18 110,42 110,98 70,122 30,98 30,42" stroke="#FFA116" strokeWidth="0.8" fill="#FFA116" fillOpacity="0.04" />
+                    <clipPath id="hexclip"><polygon points="70,6 122,36 122,104 70,134 18,104 18,36" /></clipPath>
                     <ellipse cx="105" cy="105" r="38" fill="#22c55e" fillOpacity="0.18" clipPath="url(#hexclip)" />
-                    {/* 50 */}
-                    <text x="50%" y="46%" textAnchor="middle" dominantBaseline="middle"
-                      fontSize="38" fill="#FFA116" fontFamily="monospace" fontWeight="900"
-                      style={{ letterSpacing: '-2px' }}>50</text>
-                    {/* DAYS */}
-                    <text x="50%" y="66%" textAnchor="middle" dominantBaseline="middle"
-                      fontSize="13" fill="#FFA116" fontFamily="monospace" fontWeight="700" opacity="0.75"
-                      letterSpacing="4">DAYS</text>
-                    {/* sparkles */}
-                    {[[20,20],[120,18],[125,118],[16,110]].map(([cx,cy],i) => (
+                    <text x="50%" y="46%" textAnchor="middle" dominantBaseline="middle" fontSize="38" fill="#FFA116" fontFamily="monospace" fontWeight="900" style={{ letterSpacing: '-2px' }}>50</text>
+                    <text x="50%" y="66%" textAnchor="middle" dominantBaseline="middle" fontSize="13" fill="#FFA116" fontFamily="monospace" fontWeight="700" opacity="0.75" letterSpacing="4">DAYS</text>
+                    {([[20,20],[120,18],[125,118],[16,110]] as [number,number][]).map(([cx,cy],i) => (
                       <g key={i}>
                         <line x1={cx} y1={cy-5} x2={cx} y2={cy+5} stroke="#FFA116" strokeWidth="1.2" opacity="0.4" />
                         <line x1={cx-5} y1={cy} x2={cx+5} y2={cy} stroke="#FFA116" strokeWidth="1.2" opacity="0.4" />
                       </g>
                     ))}
                   </svg>
-                  {/* pulse ring */}
-                  <div className="absolute inset-0 rounded-full animate-ping opacity-[0.06]"
-                    style={{ background: '#FFA116', animationDuration: '2.5s' }} />
+                  <div className="absolute inset-0 rounded-full animate-ping opacity-[0.06]" style={{ background: '#FFA116', animationDuration: '2.5s' }} />
                 </div>
-
                 <div className="text-center">
                   <p className="font-mono text-[0.6rem] tracking-[0.3em] uppercase text-zinc-600 mb-1">Most Recent Badge</p>
                   <p className="font-bold text-white text-lg tracking-tight">50 Days Badge 2026</p>
                   <p className="font-mono text-[0.6rem] text-[#FFA116] tracking-widest mt-1">LEETCODE · 2026</p>
                 </div>
               </div>
-
-              {/* ── RIGHT: Stats ── */}
               <div className="flex-1 p-8 lg:p-12 flex flex-col justify-between gap-8">
-
-                {/* Top: title + sub */}
                 <div>
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-1 h-8 rounded-full" style={{ background: 'linear-gradient(to bottom, #FFA116, #22c55e)' }} />
@@ -302,27 +269,20 @@ export default function Certifications() {
                     </div>
                   </div>
                 </div>
-
-                {/* Stats grid */}
                 <div className="grid grid-cols-3 gap-3">
                   {[
                     { label: 'Problems Solved', value: '126', sub: '/ 4124', color: '#FFA116' },
                     { label: 'Active Days', value: '75', sub: 'total', color: '#22c55e' },
                     { label: 'Max Streak', value: '22', sub: 'days', color: '#60a5fa' },
                   ].map(stat => (
-                    <div key={stat.label} className="relative overflow-hidden p-4"
-                      style={{ background: '#111', border: `1px solid ${stat.color}22` }}>
+                    <div key={stat.label} className="relative overflow-hidden p-4" style={{ background: '#111', border: `1px solid ${stat.color}22` }}>
                       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: stat.color, opacity: 0.6 }} />
-                      <div className="font-mono font-bold leading-none mb-1" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: stat.color }}>
-                        {stat.value}
-                      </div>
+                      <div className="font-mono font-bold leading-none mb-1" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: stat.color }}>{stat.value}</div>
                       <div className="font-mono text-[0.6rem] text-zinc-600 uppercase tracking-widest leading-tight">{stat.label}</div>
                       <div className="font-mono text-[0.6rem] mt-0.5" style={{ color: stat.color, opacity: 0.5 }}>{stat.sub}</div>
                     </div>
                   ))}
                 </div>
-
-                {/* Difficulty bars */}
                 <div className="space-y-3">
                   <p className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-zinc-600 mb-4">Difficulty Breakdown</p>
                   {[
@@ -333,17 +293,12 @@ export default function Certifications() {
                     <div key={d.label} className="flex items-center gap-4">
                       <span className="font-mono text-[0.65rem] w-14 flex-shrink-0" style={{ color: d.color }}>{d.label}</span>
                       <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-                        <div className="h-full rounded-full transition-all duration-1000"
-                          style={{ width: `${(d.solved / d.total) * 100}%`, background: d.color, opacity: 0.85 }} />
+                        <div className="h-full rounded-full transition-all duration-1000" style={{ width: `${(d.solved / d.total) * 100}%`, background: d.color, opacity: 0.85 }} />
                       </div>
-                      <span className="font-mono text-[0.65rem] text-zinc-500 w-16 text-right flex-shrink-0">
-                        {d.solved}<span className="text-zinc-700">/{d.total}</span>
-                      </span>
+                      <span className="font-mono text-[0.65rem] text-zinc-500 w-16 text-right flex-shrink-0">{d.solved}<span className="text-zinc-700">/{d.total}</span></span>
                     </div>
                   ))}
                 </div>
-
-                {/* CTA */}
                 <a href="https://leetcode.com/u/Raj0saw" target="_blank" rel="noreferrer"
                   className="inline-flex items-center gap-2 self-start font-mono text-[0.72rem] tracking-wider uppercase px-5 py-2.5 transition-all duration-200 hover:gap-3"
                   style={{ border: '1px solid #FFA11640', color: '#FFA116', background: '#FFA11608' }}>
@@ -353,6 +308,8 @@ export default function Certifications() {
             </div>
           </div>
         </RevealOnScroll>
+        </>
+        )}
 
         {/* ── Hackathons ── */}
         <RevealOnScroll>
@@ -367,7 +324,7 @@ export default function Certifications() {
         {/* ── SIH featured card ── */}
         <RevealOnScroll delay={60}>
           <div className="relative overflow-hidden mb-4 group"
-            style={{ background: '#080c10', border: '1px solid #1e3a2f' }}>
+            style={{ background: '#f9fafb', border: '1px solid #d1fae5' }}>
 
             {/* Animated tri-colour top bar — saffron / white / green */}
             <div className="absolute top-0 left-0 right-0 h-[4px] flex">
@@ -390,7 +347,7 @@ export default function Certifications() {
             <div className="relative z-10 flex flex-col md:flex-row items-center md:items-stretch gap-0">
 
               {/* Left — graphic + rank */}
-              <div className="flex-shrink-0 flex flex-col items-center justify-center gap-4 px-10 py-10 md:border-r md:border-zinc-800">
+              <div className="flex-shrink-0 flex flex-col items-center justify-center gap-4 px-10 py-10 md:border-r md:border-green-100">
                 {/* SIH trophy */}
                 <svg viewBox="0 0 100 120" fill="none" className="w-24 h-28">
                   {/* Ashoka-style wheel hint */}
@@ -425,7 +382,7 @@ export default function Certifications() {
               <div className="flex-1 p-8 flex flex-col justify-center gap-4">
                 {/* Title row */}
                 <div className="flex flex-wrap items-center gap-3">
-                  <h4 className="font-bold tracking-tight text-white" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}>
+                  <h4 className="font-bold tracking-tight text-black" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}>
                     Smart India Hackathon
                   </h4>
                   <span className="font-mono text-[0.6rem] px-2 py-1 tracking-widest uppercase"
@@ -434,7 +391,7 @@ export default function Certifications() {
                   </span>
                 </div>
 
-                <p className="font-medium text-zinc-400" style={{ fontSize: 'clamp(0.85rem, 1.5vw, 1rem)' }}>
+                <p className="font-medium text-zinc-600" style={{ fontSize: 'clamp(0.85rem, 1.5vw, 1rem)' }}>
                   Pillai HOC College of Engineering &amp; Technology — Internal Selection Round
                 </p>
 
@@ -448,7 +405,7 @@ export default function Certifications() {
                   ))}
                 </div>
 
-                <p className="font-mono text-[0.65rem] text-zinc-600 tracking-wider uppercase">
+                <p className="font-mono text-[0.65rem] text-zinc-500 tracking-wider uppercase">
                   Qualified through college internal selection · Competed against 50+ teams
                 </p>
               </div>
