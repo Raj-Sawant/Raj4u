@@ -321,100 +321,48 @@ export default function Certifications() {
           </div>
         </RevealOnScroll>
 
-        {/* ── SIH featured card ── */}
-        <RevealOnScroll delay={60}>
-          <div className="relative overflow-hidden mb-4 group"
-            style={{ background: '#f9fafb', border: '1px solid #d1fae5' }}>
+        {/* ── Other hackathon cards ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-            {/* Animated tri-colour top bar — saffron / white / green */}
-            <div className="absolute top-0 left-0 right-0 h-[4px] flex">
-              <div className="flex-1" style={{ background: '#FF9933' }} />
-              <div className="flex-1" style={{ background: '#ffffff22' }} />
-              <div className="flex-1" style={{ background: '#138808' }} />
-            </div>
-
-            {/* bg grid */}
-            <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-              style={{ backgroundImage: 'linear-gradient(#138808 1px,transparent 1px),linear-gradient(90deg,#138808 1px,transparent 1px)', backgroundSize: '36px 36px' }} />
-
-            {/* glow */}
-            <div className="absolute inset-0 pointer-events-none"
-              style={{ background: 'radial-gradient(ellipse 60% 50% at 80% 50%, #13880818 0%, transparent 70%)' }} />
-
-            {/* Corner brackets */}
-            <CornerBrackets color="#138808" size={16} />
-
-            <div className="relative z-10 flex flex-col md:flex-row items-center md:items-stretch gap-0">
-
-              {/* Left — graphic + rank */}
-              <div className="flex-shrink-0 flex flex-col items-center justify-center gap-4 px-10 py-10 md:border-r md:border-green-100">
-                {/* SIH trophy */}
+          {/* SIH card — same structure as others */}
+          <RevealOnScroll delay={0}>
+            <div className="relative flex items-center gap-6 p-7 border border-green-200 bg-gradient-to-br from-green-50 to-white overflow-hidden group">
+              <div className="absolute top-0 left-0 right-0 h-[3px] flex">
+                <div className="flex-1" style={{ background: '#FF9933' }} />
+                <div className="flex-1" style={{ background: '#ffffff' }} />
+                <div className="flex-1" style={{ background: '#138808' }} />
+              </div>
+              <span className="absolute right-5 bottom-2 font-mono font-bold leading-none opacity-[0.05] select-none pointer-events-none"
+                style={{ fontSize: '6rem', color: '#138808' }}>SIH</span>
+              <div className="flex-shrink-0">
                 <svg viewBox="0 0 100 120" fill="none" className="w-24 h-28">
-                  {/* Ashoka-style wheel hint */}
                   <circle cx="50" cy="52" r="36" stroke="#138808" strokeWidth="1" strokeDasharray="4 3" opacity="0.3" />
                   <circle cx="50" cy="52" r="28" fill="#138808" fillOpacity="0.06" />
-                  {/* Cup body */}
                   <path d="M28 20 Q25 54 50 68 Q75 54 72 20 Z" stroke="#138808" strokeWidth="2" fill="#138808" fillOpacity="0.08" />
-                  {/* Handles */}
                   <path d="M28 28 Q14 28 14 42 Q14 56 28 52" stroke="#138808" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
                   <path d="M72 28 Q86 28 86 42 Q86 56 72 52" stroke="#138808" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-                  {/* Stem + base */}
                   <line x1="50" y1="68" x2="50" y2="88" stroke="#138808" strokeWidth="2"/>
                   <rect x="36" y="88" width="28" height="5" rx="2" fill="#138808" fillOpacity="0.5" stroke="#138808" strokeWidth="1"/>
                   <rect x="32" y="93" width="36" height="4" rx="1.5" fill="#138808" fillOpacity="0.35" stroke="#138808" strokeWidth="1"/>
-                  {/* 3rd label */}
                   <text x="50" y="58" textAnchor="middle" fontSize="13" fill="#138808" fontFamily="monospace" fontWeight="800">3RD</text>
-                  {/* SIH badge */}
                   <rect x="30" y="98" width="40" height="14" rx="3" fill="#FF9933" fillOpacity="0.15" stroke="#FF9933" strokeWidth="0.8"/>
                   <text x="50" y="108" textAnchor="middle" fontSize="7" fill="#FF9933" fontFamily="monospace" fontWeight="700">SIH 2026</text>
                 </svg>
-
-                <div className="text-center">
-                  <span className="font-mono font-black block leading-none"
-                    style={{ fontSize: 'clamp(2.2rem, 4vw, 3rem)', color: '#138808' }}>
-                    3rd Place
-                  </span>
-                  <span className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-zinc-500 mt-1 block">Internal Rounds</span>
-                </div>
               </div>
-
-              {/* Right — info */}
-              <div className="flex-1 p-8 flex flex-col justify-center gap-4">
-                {/* Title row */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <h4 className="font-bold tracking-tight text-black" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}>
-                    Smart India Hackathon
-                  </h4>
-                  <span className="font-mono text-[0.6rem] px-2 py-1 tracking-widest uppercase"
-                    style={{ background: '#FF993320', border: '1px solid #FF993360', color: '#FF9933' }}>
-                    Govt. of India
-                  </span>
-                </div>
-
-                <p className="font-medium text-zinc-600" style={{ fontSize: 'clamp(0.85rem, 1.5vw, 1rem)' }}>
-                  Pillai HOC College of Engineering &amp; Technology — Internal Selection Round
-                </p>
-
-                {/* Detail tags */}
-                <div className="flex flex-wrap gap-2">
-                  {['SIH 2026', 'Internal Rounds', 'PHCET', 'National Initiative'].map(tag => (
-                    <span key={tag} className="font-mono text-[0.6rem] px-2.5 py-1 rounded-[2px]"
-                      style={{ border: '1px solid #13880840', color: '#22c55e', background: '#13880810' }}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <p className="font-mono text-[0.65rem] text-zinc-500 tracking-wider uppercase">
-                  Qualified through college internal selection · Competed against 50+ teams
-                </p>
+              <div className="flex-1 relative z-10">
+                <span className="font-mono font-bold block mb-2"
+                  style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', color: '#138808', lineHeight: 1 }}>
+                  3rd Place
+                </span>
+                <h4 className="font-bold tracking-tight leading-tight mb-1"
+                  style={{ fontSize: 'clamp(1.2rem, 2.5vw, 1.7rem)' }}>
+                  Smart India Hackathon
+                </h4>
+                <p className="text-sm text-zinc-500 font-medium mb-1">Pillai HOC College of Engineering &amp; Technology</p>
+                <p className="font-mono text-[0.62rem] tracking-widest uppercase text-zinc-400">Internal Selection Round · SIH 2026</p>
               </div>
             </div>
-          </div>
-        </RevealOnScroll>
-
-        {/* ── Other hackathon cards ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          </RevealOnScroll>
           {hackathons.map((h, i) => (
             <RevealOnScroll key={h.title} delay={i * 90}>
               <div className={`relative flex items-center gap-6 p-7 border ${h.borderColor} bg-gradient-to-br ${h.bgAccent} overflow-hidden group`}>
