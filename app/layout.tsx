@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Space_Mono } from 'next/font/google'
+import LenisProvider from '@/components/LenisProvider'
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -35,7 +36,9 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${spaceMono.variable} antialiased scroll-smooth`}
     >
-      <body className="min-h-screen bg-black text-white font-sans">{children}</body>
+      <body className="min-h-screen bg-black text-white font-sans">
+        <LenisProvider>{children}</LenisProvider>
+      </body>
     </html>
   );
 }
