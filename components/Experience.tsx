@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { Keyboard, Terminal, Laptop } from '@lucasmarkes/hairline/react'
 
 function RevealOnScroll({ children, className = '', delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -18,10 +19,10 @@ export default function Experience() {
     <section id="experience" className="bg-white text-black py-28 px-6">
       <div className="max-w-[900px] mx-auto">
         <RevealOnScroll>
-          <p className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-zinc-400 mb-6">/ 03 — Experience</p>
+          <p className="sr-only">Experience</p>
 
           {/* Headline + animated laptop side by side */}
-          <div className="flex items-center gap-10 mb-16">
+          <div className="flex items-center gap-10 mb-28">
             <h2 className="font-bold leading-[1.05] tracking-tighter flex-shrink-0"
               style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)' }}>
               Where I&apos;ve<br />worked
@@ -163,16 +164,9 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* SVG decoration */}
-            <div className="hidden lg:block flex-shrink-0 w-48 h-48 opacity-10 group-hover:opacity-20 transition-opacity">
-              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="100" cy="100" r="80" stroke="#FF4500" strokeWidth="1" strokeDasharray="8 4"/>
-                <circle cx="100" cy="100" r="55" stroke="#FF4500" strokeWidth="0.5"/>
-                <circle cx="100" cy="100" r="30" stroke="#FF4500" strokeWidth="0.5"/>
-                <circle cx="100" cy="100" r="8" fill="#FF4500"/>
-                <line x1="20" y1="100" x2="180" y2="100" stroke="#FF4500" strokeWidth="0.5"/>
-                <line x1="100" y1="20" x2="100" y2="180" stroke="#FF4500" strokeWidth="0.5"/>
-              </svg>
+            {/* Hairline — FlyRank AI */}
+            <div className="hidden lg:flex flex-shrink-0 w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500">
+              <Keyboard style={{ width: '100%' }} />
             </div>
           </div>
         </RevealOnScroll>
@@ -201,16 +195,9 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* SVG decoration */}
-            <div className="hidden lg:block flex-shrink-0 w-48 h-48 opacity-10 group-hover:opacity-20 transition-opacity">
-              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="100" cy="100" r="80" stroke="#FF4500" strokeWidth="1" strokeDasharray="8 4"/>
-                <circle cx="100" cy="100" r="55" stroke="#FF4500" strokeWidth="0.5"/>
-                <circle cx="100" cy="100" r="30" stroke="#FF4500" strokeWidth="0.5"/>
-                <circle cx="100" cy="100" r="8" fill="#FF4500"/>
-                <line x1="20" y1="100" x2="180" y2="100" stroke="#FF4500" strokeWidth="0.5"/>
-                <line x1="100" y1="20" x2="100" y2="180" stroke="#FF4500" strokeWidth="0.5"/>
-              </svg>
+            {/* Hairline — Cognifyz */}
+            <div className="hidden lg:flex flex-shrink-0 w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500">
+              <Terminal style={{ width: '100%' }} />
             </div>
           </div>
         </RevealOnScroll>
@@ -241,14 +228,9 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* SVG decoration */}
-            <div className="hidden lg:block flex-shrink-0 w-48 h-48 opacity-10 group-hover:opacity-20 transition-opacity">
-              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="30" y="30" width="140" height="140" stroke="#FF4500" strokeWidth="1"/>
-                <rect x="50" y="50" width="100" height="100" stroke="#FF4500" strokeWidth="0.5" transform="rotate(15 100 100)"/>
-                <rect x="70" y="70" width="60" height="60" stroke="#FF4500" strokeWidth="0.5" transform="rotate(30 100 100)"/>
-                <circle cx="100" cy="100" r="10" fill="#FF4500"/>
-              </svg>
+            {/* Hairline — Education */}
+            <div className="hidden lg:flex flex-shrink-0 w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500">
+              <Laptop style={{ width: '100%' }} />
             </div>
           </div>
         </RevealOnScroll>

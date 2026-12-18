@@ -101,11 +101,6 @@ export default function Contact() {
       </svg>
 
       <div className="max-w-[1100px] mx-auto relative z-10">
-        <RevealOnScroll>
-          <p className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-zinc-600 mb-6">/ 06 — Get In Touch</p>
-        </RevealOnScroll>
-
-        {/* Headline + pixel heart */}
         <RevealOnScroll delay={100}>
           <div className="flex flex-col lg:flex-row lg:items-end gap-10 lg:gap-16 mb-8">
             <div className="flex-1">
@@ -129,27 +124,19 @@ export default function Contact() {
           </p>
         </RevealOnScroll>
 
-        {/* ── Horizontal pill row — all equal width ── */}
+        {/* ── Contact pill row ── */}
         <div className="flex flex-wrap gap-3 mb-16">
           {links.map((l, i) => (
             <RevealOnScroll key={l.label} delay={i * 70 + 250}>
               <a href={l.href}
                 target={l.href.startsWith('http') ? '_blank' : undefined}
                 rel="noreferrer"
-                className="inline-flex items-center justify-between gap-3 px-5 py-3 rounded-full border border-zinc-800 bg-zinc-950 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-200 group"
-                style={{ width: '260px' }}>
-                {/* label */}
-                <span className="font-mono text-[0.65rem] tracking-[0.15em] uppercase text-zinc-500 group-hover:text-zinc-300 transition-colors w-16 flex-shrink-0">
+                className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-zinc-800 bg-zinc-950 hover:border-zinc-600 hover:bg-zinc-900 transition-all duration-200 group">
+                <span className="font-mono text-[0.65rem] tracking-[0.15em] uppercase text-zinc-400 group-hover:text-zinc-200 transition-colors flex-shrink-0">
                   {l.label}
                 </span>
-                {/* thin divider */}
                 <span className="w-px h-4 bg-zinc-700 flex-shrink-0" />
-                {/* handle */}
-                <span className="text-sm font-semibold text-zinc-300 group-hover:text-white transition-colors flex-1 truncate text-center">
-                  {l.sub}
-                </span>
-                {/* brand icon */}
-                <span className="flex-shrink-0 opacity-40 group-hover:opacity-100 transition-all duration-200 group-hover:scale-110"
+                <span className="flex-shrink-0 opacity-50 group-hover:opacity-100 transition-all duration-200 group-hover:scale-110"
                   style={{ color: l.color }}>
                   {l.icon}
                 </span>
@@ -165,6 +152,16 @@ export default function Contact() {
           </a>
         </RevealOnScroll>
       </div>
+
+      {/* ── Scroll to top — fixed circular button ── */}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Scroll to top"
+        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#FF4500] text-white flex items-center justify-center shadow-lg hover:bg-[#cc3700] hover:scale-110 active:scale-95 transition-all duration-200">
+        <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+      </button>
     </section>
   )
 }
