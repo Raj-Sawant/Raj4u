@@ -179,22 +179,22 @@ export default function Hero() {
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
       <HeroRingSVG />
       {/* Mobile-only: smaller rings centred for narrow viewports */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 md:hidden"
-        viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid meet" style={{ opacity: 0.35 }}>
+      <svg className="absolute inset-0 w-full h-full pointer-events-none z-[1] md:hidden"
+        viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid meet" style={{ opacity: 0.55 }}>
         <g style={{ transformOrigin: '200px 350px', animation: 'spin-cw 38s linear infinite' }}>
-          <circle cx="200" cy="350" r="180" stroke="#FF4500" strokeWidth="1" strokeDasharray="10 7" />
-          <circle cx="200" cy="170" r="4" fill="#FF4500" />
+          <circle cx="200" cy="350" r="180" stroke="#FF4500" strokeWidth="1.5" strokeDasharray="10 7" />
+          <circle cx="200" cy="170" r="5" fill="#FF4500" />
         </g>
         <g style={{ transformOrigin: '200px 350px', animation: 'spin-ccw 22s linear infinite' }}>
-          <circle cx="200" cy="350" r="120" stroke="#FF4500" strokeWidth="1.2" strokeDasharray="6 10" />
-          <circle cx="200" cy="230" r="3" fill="#FF4500" opacity="0.7" />
+          <circle cx="200" cy="350" r="120" stroke="#FF4500" strokeWidth="1.8" strokeDasharray="6 10" />
+          <circle cx="200" cy="230" r="4" fill="#FF4500" opacity="0.8" />
         </g>
         <g style={{ transformOrigin: '200px 350px', animation: 'spin-cw 14s linear infinite' }}>
-          <circle cx="200" cy="350" r="65" stroke="#FF4500" strokeWidth="1" strokeDasharray="3 5" />
-          <circle cx="200" cy="285" r="2.5" fill="#FF4500" />
+          <circle cx="200" cy="350" r="65" stroke="#FF4500" strokeWidth="1.4" strokeDasharray="3 5" />
+          <circle cx="200" cy="285" r="3.5" fill="#FF4500" />
         </g>
-        <line x1="200" y1="150" x2="200" y2="550" stroke="#FF4500" strokeWidth="0.4" opacity="0.3" />
-        <line x1="30" y1="350" x2="370" y2="350" stroke="#FF4500" strokeWidth="0.4" opacity="0.3" />
+        <line x1="200" y1="130" x2="200" y2="570" stroke="#FF4500" strokeWidth="0.6" opacity="0.4" />
+        <line x1="20" y1="350" x2="380" y2="350" stroke="#FF4500" strokeWidth="0.6" opacity="0.4" />
       </svg>
 
       {/* grid overlay */}

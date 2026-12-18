@@ -259,7 +259,7 @@ export default function Projects() {
         <div className="space-y-0">
           {projects.map((p, i) => (
             <RevealOnScroll key={p.title} delay={i * 60}>
-              <div className="group border-b border-zinc-800/60 py-8 grid grid-cols-1 md:grid-cols-[1fr_112px] gap-6 items-start hover:border-zinc-700 transition-colors">
+              <div className="group border-b border-zinc-800/60 py-8 grid grid-cols-[1fr_80px] md:grid-cols-[1fr_112px] gap-4 md:gap-6 items-start hover:border-zinc-700 transition-colors">
 
                 {/* Left — text */}
                 <div>
@@ -282,8 +282,8 @@ export default function Projects() {
                   </a>
                 </div>
 
-                {/* Right — themed SVG icon */}
-                <div className="hidden md:flex items-center justify-center w-28 h-28 mt-1 opacity-25 group-hover:opacity-80 transition-opacity duration-500">
+                {/* Right — themed SVG icon: visible on all screens */}
+                <div className="flex md:flex items-center justify-center w-20 h-20 md:w-28 md:h-28 mt-1 opacity-30 group-hover:opacity-80 transition-opacity duration-500 ml-auto md:ml-0">
                   <p.Icon />
                 </div>
 

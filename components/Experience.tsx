@@ -165,7 +165,7 @@ export default function Experience() {
             </div>
 
             {/* Hairline — FlyRank AI */}
-            <div className="hidden lg:flex flex-shrink-0 w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500">
+            <div className="flex lg:flex flex-shrink-0 w-40 lg:w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500 mt-4 lg:mt-0">
               <Keyboard style={{ width: '100%' }} />
             </div>
           </div>
@@ -196,7 +196,7 @@ export default function Experience() {
             </div>
 
             {/* Hairline — Cognifyz */}
-            <div className="hidden lg:flex flex-shrink-0 w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500">
+            <div className="flex lg:flex flex-shrink-0 w-40 lg:w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500 mt-4 lg:mt-0">
               <Terminal style={{ width: '100%' }} />
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function Experience() {
             </div>
 
             {/* Hairline — Education */}
-            <div className="hidden lg:flex flex-shrink-0 w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500">
+            <div className="flex lg:flex flex-shrink-0 w-40 lg:w-72 items-center justify-center opacity-25 group-hover:opacity-70 transition-opacity duration-500 mt-4 lg:mt-0">
               <Laptop style={{ width: '100%' }} />
             </div>
           </div>
