@@ -46,7 +46,7 @@ export default function Experience() {
           <p className="sr-only">Experience</p>
 
           {/* Headline + laptop */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-10 mb-28">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-10 mb-28">
             <h2 className="font-bold leading-[1.05] tracking-tighter whitespace-nowrap"
               style={{ fontSize: 'clamp(2.2rem, 6vw, 5rem)' }}>
               Where I&apos;ve worked
