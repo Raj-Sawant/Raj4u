@@ -212,18 +212,13 @@ export default function Hero() {
         {/* TAG LINE */}
         <div className={`${fu} mb-4 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <div className="flex flex-col items-center gap-2">
-            {/* AI Engineer — bracket-framed label like reference */}
+            {/* AI Engineer — bracket-framed label: top-left + bottom-right only */}
             <div className="relative inline-flex items-center px-4 py-1.5">
-              {/* Corner brackets */}
+              {/* Top-left bracket */}
               <svg className="absolute top-0 left-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
                 <path d="M0,0 L0,12 M0,0 L12,0" stroke="#FF4500" strokeWidth="1.5"/>
               </svg>
-              <svg className="absolute top-0 right-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
-                <path d="M12,0 L12,12 M12,0 L0,0" stroke="#FF4500" strokeWidth="1.5"/>
-              </svg>
-              <svg className="absolute bottom-0 left-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
-                <path d="M0,12 L0,0 M0,12 L12,12" stroke="#FF4500" strokeWidth="1.5"/>
-              </svg>
+              {/* Bottom-right bracket */}
               <svg className="absolute bottom-0 right-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
                 <path d="M12,12 L12,0 M12,12 L0,12" stroke="#FF4500" strokeWidth="1.5"/>
               </svg>
