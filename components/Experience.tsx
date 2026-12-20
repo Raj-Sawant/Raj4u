@@ -46,12 +46,12 @@ export default function Experience() {
           <p className="sr-only">Experience</p>
 
           {/* Headline + laptop */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-10 mb-28">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-10 mb-28">
             <h2 className="font-bold leading-[1.05] tracking-tighter whitespace-nowrap"
               style={{ fontSize: 'clamp(2.2rem, 6vw, 5rem)' }}>
               Where I&apos;ve worked
             </h2>
-            <div className="flex justify-center md:justify-end flex-shrink-0 w-full md:w-56 h-32 md:h-44">
+            <div className="flex justify-center md:justify-end md:items-end flex-shrink-0 w-full md:w-56 h-32 md:h-44">
               <svg viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
                 <style>{`
                   @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
