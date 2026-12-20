@@ -254,8 +254,11 @@ export default function Hero() {
         </div>
         <div className="px-5 md:px-8 py-4 flex items-center flex-shrink-0">
           <a href="#contact"
-            className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold text-sm px-5 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap tracking-wide">
-            Request a Chat →
+            className="inline-flex items-center gap-1.5 bg-[#FF4500] text-white font-semibold text-sm px-5 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap tracking-wide">
+            Connect
+            <svg viewBox="0 0 12 12" fill="none" className="w-3 h-3" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M2 10L10 2M4 2h6v6"/>
+            </svg>
           </a>
         </div>
       </div>
