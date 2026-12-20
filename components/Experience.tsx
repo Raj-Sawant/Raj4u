@@ -47,11 +47,11 @@ export default function Experience() {
 
           {/* Headline + laptop */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-10 mb-28">
-            <h2 className="font-bold leading-[1.05] tracking-tighter flex-shrink-0"
-              style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)' }}>
-              Where I&apos;ve<br />worked
+            <h2 className="font-bold leading-[1.05] tracking-tighter whitespace-nowrap"
+              style={{ fontSize: 'clamp(2.2rem, 6vw, 5rem)' }}>
+              Where I&apos;ve worked
             </h2>
-            <div className="block flex-shrink-0 w-40 md:w-56 h-32 md:h-44 md:ml-auto">
+            <div className="flex justify-center md:justify-end flex-shrink-0 w-full md:w-56 h-32 md:h-44">
               <svg viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
                 <style>{`
                   @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
