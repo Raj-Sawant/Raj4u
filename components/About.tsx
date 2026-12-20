@@ -112,16 +112,13 @@ export default function About() {
             Code is my<br /><em className="not-italic text-[#FF4500]">native language.</em>
           </h2>
           <p className="text-zinc-600 text-lg leading-[1.75] mb-4">
-            I&apos;m Raj — an AI Engineer and Full Stack Developer currently pursuing B.E. in
-            Computer Engineering at Pillai HOC College (2024–2028). Interned at Cognifyz Technologies
-            and FlyRank AI, hackathon addict, and builder of things that matter.
+            Raj ↗ AI Engineer and Full Stack Developer, currently doing B.E. Computer Engineering at Pillai HOC College (2024–2028). I&apos;ve interned at Cognifyz Technologies and FlyRank AI, do a lot of hackathons, and like building things that actually matter.
           </p>
           <p className="text-zinc-600 text-lg leading-[1.75] mb-4">
-            My stack spans the MERN ecosystem, machine learning, cloud infra, and generative AI.
-            I don&apos;t just learn technologies — I deploy them.
+            I work across the MERN stack, machine learning, cloud infra, and generative AI. I&apos;d rather ship something than just read about it.
           </p>
           <p className="text-zinc-600 text-lg leading-[1.75] mb-10">
-            Serving as <strong className="font-bold text-black">Technical Head at GFG Student Chapter, PHCET</strong> — leading technical initiatives, workshops, and the developer community on campus.
+            I&apos;m also <strong className="font-bold text-black">Technical Head at GFG Student Chapter, PHCET</strong>, where I run technical initiatives, workshops, and the dev community on campus.
           </p>
           <div className="flex gap-10 py-8 border-t border-b border-zinc-200 mb-10">
             {[

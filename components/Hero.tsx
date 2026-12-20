@@ -223,12 +223,12 @@ export default function Hero() {
                 <path d="M12,12 L12,0 M12,12 L0,12" stroke="#FF4500" strokeWidth="1.5"/>
               </svg>
               <span className="font-mono font-bold uppercase tracking-[0.25em] text-[#FF4500]"
-                style={{ fontSize: 'clamp(0.65rem, 2vw, 1rem)' }}>
+                style={{ fontSize: 'clamp(0.85rem, 2.5vw, 1rem)' }}>
                 AI Engineer
               </span>
             </div>
             <span className="font-mono font-bold uppercase tracking-[0.2em] text-zinc-400"
-              style={{ fontSize: 'clamp(0.62rem, 1.8vw, 0.9rem)' }}>
+              style={{ fontSize: 'clamp(0.8rem, 2.2vw, 0.9rem)' }}>
               Full Stack Developer
             </span>
           </div>

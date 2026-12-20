@@ -44,11 +44,11 @@ const certs = [
 ]
 
 const allHackathons = [
-  { place: '1st Place',  placeColor: '#f59e0b', title: 'Hawkthon',          org: 'Universal AI University',                       detail: 'Most Creative Entry · Mini Creative Solution Award'  },
-  { place: '2nd Place',  placeColor: '#94a3b8', title: 'Tech Sprint — GDG PHCET', org: 'Google Developer Group · PHCET',           detail: 'Built Student2Job — AI Placement Portal'             },
-  { place: 'Top 8',      placeColor: '#FF4500', title: 'Asperia',           org: 'Pillai HOC College of Engineering & Technology', detail: 'National Level Project Competition'                  },
-  { place: 'Top 10',     placeColor: '#71717a', title: 'Aarohan 1.0',       org: 'Ramrao Adik Institute of Technology',            detail: 'National Level Hackathon'                            },
-  { place: 'Top 10',     placeColor: '#71717a', title: 'Paradox — SIESGST', org: 'SIES Graduate School of Technology',             detail: 'National Level Hackathon'                            },
+  { place: '1st Place',  placeColor: '#f59e0b', title: 'Hawkthon',          org: 'Universal AI University',          detail: 'Most Creative Entry · Mini Creative Solution Award'  },
+  { place: '2nd Place',  placeColor: '#94a3b8', title: 'Tech Sprint — GDG PHCET', org: 'Google Developer Group · PHCET', detail: 'Built Student2Job — AI Placement Portal'             },
+  { place: 'Top 8',      placeColor: '#FF4500', title: 'Asperia',           org: 'Pillai HOC College of Engineering & Technology (PHCET)', detail: 'National Level Project Competition' },
+  { place: 'Top 10',     placeColor: '#71717a', title: 'Aarohan 1.0',       org: 'DY Patil International University', detail: 'National Level Hackathon'                            },
+  { place: 'Top 10',     placeColor: '#71717a', title: 'Paradox — SIESGST', org: 'SIES Graduate School of Technology', detail: 'National Level Hackathon'                           },
 ]
 
 const VISIBLE_CERTS = 3
