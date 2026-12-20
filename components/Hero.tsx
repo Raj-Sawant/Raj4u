@@ -248,9 +248,9 @@ export default function Hero() {
       {/* ── bottom bar ── */}
       <div className={`relative z-10 flex border-t border-zinc-800/80 flex-shrink-0 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
         <div className="flex-1 px-5 md:px-8 py-4 border-r border-zinc-800/80 flex flex-col justify-center min-w-0">
-          <span className="font-bold text-white leading-none tracking-tight" style={{ fontSize: 'clamp(1.1rem, 3vw, 2rem)' }}>Raj Sawant</span>
-          <span className="font-mono text-[#FF4500] tracking-wide mt-1 whitespace-nowrap" style={{ fontSize: 'clamp(0.65rem, 1.2vw, 0.75rem)' }}>3x Winner · 5x Finalist</span>
-          <span className="font-mono text-zinc-500 tracking-wide whitespace-nowrap mt-0.5" style={{ fontSize: 'clamp(0.6rem, 1vw, 0.68rem)' }}>Kharghar, Navi Mumbai</span>
+          <span className="font-bold text-white leading-none tracking-tight" style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}>Raj Sawant</span>
+          <span className="font-mono text-[#FF4500] tracking-wide mt-1 whitespace-nowrap" style={{ fontSize: 'clamp(0.78rem, 1.3vw, 0.85rem)' }}>3x Winner · 5x Finalist</span>
+          <span className="font-mono text-zinc-500 tracking-wide whitespace-nowrap mt-0.5" style={{ fontSize: 'clamp(0.72rem, 1.1vw, 0.78rem)' }}>Kharghar, Navi Mumbai</span>
         </div>
         <div className="px-5 md:px-8 py-4 flex items-center flex-shrink-0">
           <a href="#contact"
