@@ -15,10 +15,10 @@ function RevealOnScroll({ children, className = '', delay = 0 }: { children: Rea
 
 export default function Skills() {
   const skills = [
-    { num: '01', title: 'Frontend', items: ['React.js', 'HTML / CSS', 'JavaScript', 'Web Design', 'PHP Apps'] },
+    { num: '01', title: 'Frontend', items: ['React.js', 'HTML / CSS', 'JavaScript', 'Web Design', 'Next.js'] },
     { num: '02', title: 'Backend & DB', items: ['Node.js / Express', 'MongoDB', 'MySQL', 'Java', 'Python'], featured: true },
     { num: '03', title: 'AI / ML', items: ['Machine Learning', 'Deep Learning', 'Gen AI / LLMs', 'Prompt Engineering', 'AI Ethics'] },
-    { num: '04', title: 'Cloud & Tools', items: ['Oracle Cloud', 'AWS', 'Git / GitHub', 'Microsoft Copilot', 'Vibe Coding'] },
+    { num: '04', title: 'Cloud & Tools', items: ['Oracle Cloud', 'AWS', 'Git / GitHub', 'Microsoft Copilot', 'Forward Deployed Engineer'] },
     { num: '05', title: 'Creative AI', items: ['Image Generation', 'Voice Generation', 'IDE Automation', 'ML Foundations', 'AI Foundation'] },
   ]
 

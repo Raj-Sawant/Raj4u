@@ -277,7 +277,7 @@ export default function Projects() {
 
                   {/* GitHub link — below tech stack */}
                   <a href={p.url} target="_blank" rel="noreferrer"
-                    className="font-mono text-[0.65rem] text-zinc-600 hover:text-[#FF4500] transition-colors">
+                    className="font-mono text-[0.75rem] text-zinc-500 hover:text-[#FF4500] transition-colors">
                     GitHub →
                   </a>
                 </div>

@@ -80,6 +80,7 @@ const links = [
 export default function Contact() {
   const heartRef = useRef<HTMLDivElement>(null)
   const [heartInView, setHeartInView] = useState(false)
+  const [showTop, setShowTop] = useState(false)
 
   useEffect(() => {
     const el = heartRef.current; if (!el) return
@@ -88,6 +89,12 @@ export default function Contact() {
     }, { threshold: 0.3 })
     obs.observe(el)
     return () => obs.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > window.innerHeight)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
@@ -153,11 +160,12 @@ export default function Contact() {
         </RevealOnScroll>
       </div>
 
-      {/* ── Scroll to top — fixed circular button ── */}
+      {/* ── Scroll to top — only after scrolling past hero ── */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Scroll to top"
-        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#FF4500] text-white flex items-center justify-center shadow-lg hover:bg-[#cc3700] hover:scale-110 active:scale-95 transition-all duration-200">
+        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#FF4500] text-white flex items-center justify-center shadow-lg hover:bg-[#cc3700] hover:scale-110 active:scale-95 transition-all duration-300"
+        style={{ opacity: showTop ? 1 : 0, pointerEvents: showTop ? 'auto' : 'none', transform: showTop ? 'scale(1)' : 'scale(0.6)' }}>
         <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 19V5M5 12l7-7 7 7"/>
         </svg>

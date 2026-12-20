@@ -176,25 +176,30 @@ export default function Hero() {
   return (
     <section id="hero" className="relative bg-black overflow-hidden flex flex-col"
       style={{ height: '100dvh', minHeight: '600px' }}>
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block" />
       <HeroRingSVG />
-      {/* Mobile-only: smaller rings centred for narrow viewports */}
+      {/* Mobile-only rings */}
       <svg className="absolute inset-0 w-full h-full pointer-events-none z-[1] md:hidden"
-        viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid meet" style={{ opacity: 0.55 }}>
+        viewBox="0 0 400 700" fill="none" preserveAspectRatio="xMidYMid meet" style={{ opacity: 0.3 }}>
+        {/* Extra outer ring — bleeds off screen */}
+        <g style={{ transformOrigin: '200px 350px', animation: 'spin-cw 55s linear infinite' }}>
+          <circle cx="200" cy="350" r="280" stroke="#FF4500" strokeWidth="1" strokeDasharray="8 16" />
+        </g>
+        {/* Main rings */}
         <g style={{ transformOrigin: '200px 350px', animation: 'spin-cw 38s linear infinite' }}>
-          <circle cx="200" cy="350" r="180" stroke="#FF4500" strokeWidth="1.5" strokeDasharray="10 7" />
-          <circle cx="200" cy="170" r="5" fill="#FF4500" />
+          <circle cx="200" cy="350" r="180" stroke="#FF4500" strokeWidth="1.2" strokeDasharray="10 7" />
+          <circle cx="200" cy="170" r="4" fill="#FF4500" />
         </g>
         <g style={{ transformOrigin: '200px 350px', animation: 'spin-ccw 22s linear infinite' }}>
-          <circle cx="200" cy="350" r="120" stroke="#FF4500" strokeWidth="1.8" strokeDasharray="6 10" />
-          <circle cx="200" cy="230" r="4" fill="#FF4500" opacity="0.8" />
+          <circle cx="200" cy="350" r="115" stroke="#FF4500" strokeWidth="1.4" strokeDasharray="6 10" />
+          <circle cx="200" cy="235" r="3" fill="#FF4500" opacity="0.7" />
         </g>
         <g style={{ transformOrigin: '200px 350px', animation: 'spin-cw 14s linear infinite' }}>
-          <circle cx="200" cy="350" r="65" stroke="#FF4500" strokeWidth="1.4" strokeDasharray="3 5" />
-          <circle cx="200" cy="285" r="3.5" fill="#FF4500" />
+          <circle cx="200" cy="350" r="60" stroke="#FF4500" strokeWidth="1" strokeDasharray="3 5" />
+          <circle cx="200" cy="290" r="2.5" fill="#FF4500" />
         </g>
-        <line x1="200" y1="130" x2="200" y2="570" stroke="#FF4500" strokeWidth="0.6" opacity="0.4" />
-        <line x1="20" y1="350" x2="380" y2="350" stroke="#FF4500" strokeWidth="0.6" opacity="0.4" />
+        <line x1="200" y1="100" x2="200" y2="600" stroke="#FF4500" strokeWidth="0.5" opacity="0.25" />
+        <line x1="-80" y1="350" x2="480" y2="350" stroke="#FF4500" strokeWidth="0.5" opacity="0.25" />
       </svg>
 
       {/* grid overlay */}
@@ -207,12 +212,28 @@ export default function Hero() {
         {/* TAG LINE */}
         <div className={`${fu} mb-4 ${tagVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <div className="flex flex-col items-center gap-2">
-            <span className="font-mono font-bold uppercase tracking-[0.2em] text-[#FF4500]"
-              style={{ fontSize: 'clamp(0.68rem, 2.2vw, 1.05rem)' }}>
-              AI Engineer
-            </span>
-            <span className="font-mono font-bold uppercase tracking-[0.2em] text-zinc-300"
-              style={{ fontSize: 'clamp(0.68rem, 2.2vw, 1.05rem)' }}>
+            {/* AI Engineer — bracket-framed label like reference */}
+            <div className="relative inline-flex items-center px-4 py-1.5">
+              {/* Corner brackets */}
+              <svg className="absolute top-0 left-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
+                <path d="M0,0 L0,12 M0,0 L12,0" stroke="#FF4500" strokeWidth="1.5"/>
+              </svg>
+              <svg className="absolute top-0 right-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
+                <path d="M12,0 L12,12 M12,0 L0,0" stroke="#FF4500" strokeWidth="1.5"/>
+              </svg>
+              <svg className="absolute bottom-0 left-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
+                <path d="M0,12 L0,0 M0,12 L12,12" stroke="#FF4500" strokeWidth="1.5"/>
+              </svg>
+              <svg className="absolute bottom-0 right-0 w-3 h-3" viewBox="0 0 12 12" fill="none">
+                <path d="M12,12 L12,0 M12,12 L0,12" stroke="#FF4500" strokeWidth="1.5"/>
+              </svg>
+              <span className="font-mono font-bold uppercase tracking-[0.25em] text-[#FF4500]"
+                style={{ fontSize: 'clamp(0.65rem, 2vw, 1rem)' }}>
+                AI Engineer
+              </span>
+            </div>
+            <span className="font-mono font-bold uppercase tracking-[0.2em] text-zinc-400"
+              style={{ fontSize: 'clamp(0.62rem, 1.8vw, 0.9rem)' }}>
               Full Stack Developer
             </span>
           </div>
@@ -231,16 +252,15 @@ export default function Hero() {
 
       {/* ── bottom bar ── */}
       <div className={`relative z-10 flex border-t border-zinc-800/80 flex-shrink-0 ${fu} ${bottomVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-        <div className="flex-1 px-4 md:px-8 py-5 md:py-4 border-r border-zinc-800/80 flex flex-col justify-center min-w-0">
-          <span className="font-bold text-white leading-none tracking-tight mb-1" style={{ fontSize: 'clamp(1.2rem, 3.5vw, 2.4rem)' }}>Raj Sawant</span>
-          {/* Mobile: two lines. Desktop: one line */}
-          <span className="font-mono text-[#FF4500] tracking-wide md:hidden whitespace-nowrap" style={{ fontSize: 'clamp(0.72rem, 1.2vw, 0.78rem)' }}>3x Winner · 5x Finalist</span>
-          <span className="hidden md:inline font-mono text-[#FF4500] tracking-wide whitespace-nowrap" style={{ fontSize: '0.78rem' }}>3x Winner · 5x Finalist</span>
-          <span className="font-mono text-zinc-500 tracking-wide whitespace-nowrap mt-0.5" style={{ fontSize: 'clamp(0.68rem, 1vw, 0.72rem)' }}>Kharghar, Navi Mumbai</span>
+        <div className="flex-1 px-5 md:px-8 py-4 border-r border-zinc-800/80 flex flex-col justify-center min-w-0">
+          <span className="font-bold text-white leading-none tracking-tight" style={{ fontSize: 'clamp(1.1rem, 3vw, 2rem)' }}>Raj Sawant</span>
+          <span className="font-mono text-[#FF4500] tracking-wide mt-1 whitespace-nowrap" style={{ fontSize: 'clamp(0.65rem, 1.2vw, 0.75rem)' }}>3x Winner · 5x Finalist</span>
+          <span className="font-mono text-zinc-500 tracking-wide whitespace-nowrap mt-0.5" style={{ fontSize: 'clamp(0.6rem, 1vw, 0.68rem)' }}>Kharghar, Navi Mumbai</span>
         </div>
-        <div className="px-4 md:px-8 py-5 md:py-4 flex items-center flex-shrink-0">
-          <a href="#contact" className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold text-sm md:text-base px-4 md:px-6 py-2.5 md:py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap">
-            Request a Chat <span>→</span>
+        <div className="px-5 md:px-8 py-4 flex items-center flex-shrink-0">
+          <a href="#contact"
+            className="inline-flex items-center gap-2 bg-[#FF4500] text-white font-semibold text-sm px-5 py-3 rounded-[2px] hover:bg-[#cc3700] transition-colors whitespace-nowrap tracking-wide">
+            Request a Chat →
           </a>
         </div>
       </div>
